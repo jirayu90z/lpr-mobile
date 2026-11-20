@@ -1,0 +1,148 @@
+@font-face {
+  font-family: 'sarabun'; /* set name */
+  src: url('/fonts/Sarabun-Regular.ttf') format('truetype'); /* url of the font */
+}
+
+@font-face {
+  font-family: 'sarabun'; /* set name */
+  src: url('/fonts/Sarabun-Bold.ttf') format('truetype'); /* url of the font */
+  font-weight: bold;
+}
+
+@keyframes blinker {
+  50% {
+    opacity: 0;
+  }
+}
+
+.blink {
+  animation: blinker 1.5s linear infinite;
+}
+
+#dashboard_table_alert tr,
+#dashboard_table_alert td,
+#dashboard_table_trans tr,
+#dashboard_table_trans td {
+  text-align: center;
+}
+
+.anouncement-bar {
+  background: linear-gradient(90deg, #7268cf, #0a015c);
+}
+
+.user-bar {
+  --background: linear-gradient(90deg, #7268cf, #0a015c);
+}
+
+.title-bar {
+  --background: linear-gradient(#1f96e3, #badef8, #2196e1);
+}
+
+#main-menu-app ion-button {
+  min-height: 150px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.news-scroll {
+  flex-wrap: nowrap;
+  display: inline-flex;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.7);
+  transition: opacity 500ms;
+  visibility: visible;
+  opacity: 1;
+}
+.overlay.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+.popup {
+  margin: 25vh auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 5px;
+  width: 30%;
+  position: relative;
+  /* transition: all 5s ease-in-out; */
+}
+
+.popup h2 {
+  margin-top: 0;
+  color: #f00;
+}
+.popup .close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  transition: all 200ms;
+  font-size: 30px;
+  font-weight: bold;
+  text-decoration: none;
+  color: #333;
+}
+.popup .close:hover {
+  color: #06d85f;
+  cursor: pointer;
+}
+.popup .content {
+  max-height: 30%;
+  overflow: auto;
+}
+
+@media screen and (max-width: 700px) {
+  .box {
+    width: 85%;
+  }
+  .popup {
+    width: 85%;
+  }
+}
+
+.sticky-top {
+  position: sticky;
+  top: 0;
+}
+
+.custom-camera-preview-content,
+ion-content,
+ion-modal {
+  --background: transparent;
+}
+
+ion-modal.fullscreen {
+--width:100% !important;
+--height:100% !important;
+}
+
+ion-content.white-bg {
+  --background: #fff;
+}
+
+.fullscreen-modal {
+  .modal-wrapper {
+    position: absolute;
+    top: 0 !important;
+    left: 0 !important;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+.sarabun {
+  font-family: 'sarabun', sans-serif;
+}
+
+.plate-ui {
+  font-family: 'sarabun', sans-serif;
+  font-weight: bold;
+}

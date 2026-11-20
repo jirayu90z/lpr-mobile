@@ -1,0 +1,268 @@
+import { InputText } from "primereact/inputtext";
+import { Dropdown } from "primereact/dropdown";
+import { provinceOpts, typePlateOpts2, typeCarOpts2, colorCarOpts } from "../utils/masterData";
+import { IonButton, IonText, isPlatform, useIonToast } from "@ionic/react";
+import { useForm, Controller } from "react-hook-form";
+import { Card } from "primereact/card";
+import { useEffect, useRef, useState } from "react";
+import { Message } from "primereact/message";
+import { IonIcon } from "@ionic/react";
+import { chevronDown, chevronUp, folder } from "ionicons/icons";
+
+import _ from "lodash";
+import { getAlertConfig } from "../apis/checkbacklist";
+import { FilePicker, PickFilesResult } from "@capawesome/capacitor-file-picker";
+import { ReactZoomPanPinchRef, TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
+
+function FormManualFound({ onSubmitForm }: any) {
+  const provinces = provinceOpts.filter((p) => p !== "[ทั้งหมด]").map((p) => ({ label: p, value: p }));
+  const typePlate = typePlateOpts2.filter((p) => p.label !== "[ทั้งหมด]");
+  const colorCarOpt = colorCarOpts.filter((p) => p.label !== "[ทั้งหมด]");
+  const typeCarOpt = typeCarOpts2.filter((p) => p.label !== "[ทั้งหมด]");
+
+  const [isRequire, setIsRequire] = useState(false);
+  const [isMore, setIsMore] = useState(false);
+
+  const newtypeBlacklistOpts = JSON.parse(getAlertConfig() || "[]");
+  const maptypeBlacklistOpts = _.map(newtypeBlacklistOpts, (a: any) => ({ label: a.label, value: a.value }));
+
+  const typeBlacklistOpts = [...maptypeBlacklistOpts];
+
+  const [imgPlate, setImgPlate] = useState("");
+
+  const [errorMsg, setErrorMsg] = useState("");
+  const [gpsInfo, setGpsInfo] = useState("");
+
+  const defaultValues = {
+    plateNo: "",
+    province: "ไม่ทราบจังหวัด",
+    plateType: "Unknown",
+    carType: "Unknown",
+    carBrand: "",
+    carColor: "Unknown",
+    owner_name: "",
+    address: "",
+    remark: "",
+    owner_address: "",
+    blacklistType: "",
+  };
+
+  const {
+    control,
+    formState: { errors },
+    handleSubmit,
+    reset,
+    watch,
+    setFocus,
+  } = useForm({ defaultValues });
+
+  const transformComponentRef = useRef<ReactZoomPanPinchRef | null>(null);
+
+  const [present] = useIonToast();
+  const presentToast = (message: string, type: string, time?: number) => {
+    present({
+      message,
+      duration: time ?? 3500,
+      position: "bottom",
+      color: type,
+      positionAnchor: "reg-footer",
+    });
+  };
+
+  const onSubmit = (data: any) => {
+    setIsRequire(false);
+
+    console.log({data})
+
+    if (data.plateNo === "" || data.province === "" || data.blacklistType === "") {
+      setIsRequire(true);
+      setFocus("plateNo");
+    } else {
+      data.image = imgPlate;
+      onSubmitForm(data);
+    }
+  };
+
+  function toggleMore() {
+    setIsMore(!isMore);
+  }
+
+  async function pickFileImport(type: string) {
+    let getimage: PickFilesResult | any;
+
+    switch (type) {
+      case "android":
+        getimage = await FilePicker.pickFiles({
+          limit: 1,
+          readData: true,
+        });
+        break;
+      case "ios":
+        getimage = await FilePicker.pickImages({
+          limit: 1,
+          readData: true,
+        });
+        break;
+      default:
+        break;
+    }
+
+    const image = getimage.files[0];
+
+    if (_.includes(image.mimeType, "image")) {
+      let imageUrl = `data:${image.mimeType};base64,${image.data}`;
+
+      if (imageUrl) {
+        setImgPlate(imageUrl);
+        setGpsInfo("");
+
+        transformComponentRef.current?.resetTransform();
+        // Can be set to the src of an image now
+      }
+    } else {
+      presentToast("Import File with Image Format", "warning");
+    }
+  }
+
+  const onClickImportPhoto = async () => {
+    if (isPlatform("android")) {
+      FilePicker.checkPermissions().then(async (per) => {
+        // alert(JSON.stringify(per));
+        if (per.accessMediaLocation === "granted" || per.readExternalStorage === "granted") {
+          pickFileImport("android");
+        } else {
+          presentToast("Please Allow FilePicker Permissions", "warning");
+          FilePicker.requestPermissions({ permissions: ["readExternalStorage", "accessMediaLocation"] }).then((per) => {
+            if (per.readExternalStorage === "granted" || per.accessMediaLocation === "granted") onClickImportPhoto();
+            else presentToast("Please Allow FilePicker Permissions in Setting", "warning");
+          });
+        }
+      });
+    } else if (isPlatform("ios")) {
+      pickFileImport("ios");
+    } else {
+      pickFileImport("android");
+    }
+  };
+
+  useEffect(() => {
+    setTimeout(() => {
+      setFocus("plateNo");
+    }, 50);
+
+    return () => {};
+  }, []);
+
+  return (
+    <Card style={{ margin: ".75em" }}>
+      <form onSubmit={handleSubmit(onSubmit)} className="p-fluid">
+        {isRequire && (
+          <div style={{ margin: "0", color: "#cb1a27" }} className="ion-text-center">
+            <Message severity="error" text={"ระบุ ทะเบียนรถ และ จังหวัด-หน่วยงาน และ การเฝ้าระวัง"} style={{ padding: "2px" }} />
+          </div>
+        )}
+
+        <div className="grid">
+          <div className="col-6">
+            <p>ทะเบียนรถ</p>
+            <Controller name="plateNo" control={control} render={({ field, fieldState }) => <InputText id={field.name} {...field} autoFocus className="w-full p-inputtext-sm" style={{ color: "black" }} placeholder="(ต้องระบุ)" invalid={isRequire} />} />
+          </div>
+          <div className="col-6">
+            <p>จังหวัด-หน่วยงาน</p>
+            <Controller name="province" control={control} render={({ field, fieldState }) => <Dropdown id={field.name} {...field} options={provinces} optionLabel="label" className="w-full p-inputtext-sm" filter placeholder="(ต้องระบุ)" invalid={isRequire} />} />
+          </div>
+
+          <div className="col-12">
+            <p>การเฝ้าระวัง</p>
+            <Controller name="blacklistType" control={control} render={({ field, fieldState }) => <Dropdown id={field.name} {...field} options={typeBlacklistOpts} optionLabel="label" className="w-full p-inputtext-sm" placeholder="(ต้องระบุ)" invalid={isRequire} />} />
+          </div>
+
+          <div className="col-12">
+            <div className="row">
+              <div className="col-6 col-offset-3">
+                 <IonButton onClick={onClickImportPhoto} expand="block" color="light" style={{ height: "5em" }}>
+                  <IonIcon icon={folder}></IonIcon>&nbsp;อัพโหลดรูปภาพ
+                </IonButton>
+              </div>
+            </div>
+          </div>
+          <div className="col-12">
+            {imgPlate && (
+              <div className="flex-center" style={{ height: "240px" }}>
+                <TransformWrapper ref={transformComponentRef}>
+                  <TransformComponent>
+                    <img src={imgPlate} style={{ height: "240px" }}></img>
+                  </TransformComponent>
+                </TransformWrapper>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div
+          style={{ textAlign: "center", paddingTop: "1em", cursor: "pointer" }}
+          onClick={() => {
+            toggleMore();
+          }}
+        >
+          <IonText color="primary">
+            เพิ่มเติม <IonIcon icon={isMore ? chevronUp : chevronDown} style={{ position: "relative", top: "2px" }}></IonIcon>
+          </IonText>
+        </div>
+
+        {isMore && (
+          <>
+            <div className="grid">
+              <div className="col-6">
+                <p>ประเภทป้าย</p>
+                <Controller name="plateType" control={control} render={({ field, fieldState }) => <Dropdown id={field.name} {...field} options={typePlate} optionLabel="label" className="w-full p-inputtext-sm" />} />
+              </div>
+              <div className="col-6">
+                <p>ประเภทรถ</p>
+                <Controller name="carType" control={control} render={({ field, fieldState }) => <Dropdown id={field.name} {...field} options={typeCarOpt} optionLabel="label" className="w-full p-inputtext-sm" />} />
+              </div>
+            </div>
+
+            <div className="grid">
+              <div className="col-6">
+                <p>ยี่ห้อรถ</p>
+                <Controller name="carBrand" control={control} render={({ field, fieldState }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} />} />
+              </div>
+              <div className="col-6">
+                <p>สีรถ</p>
+                <Controller name="carColor" control={control} render={({ field, fieldState }) => <Dropdown id={field.name} {...field} options={colorCarOpt} optionLabel="label" className="w-full p-inputtext-sm" />} />
+              </div>
+            </div>
+
+            <div className="grid">
+              <div className="col-12">
+                <p>เจ้าของเรื่อง</p>
+                <Controller name="owner_name" control={control} render={({ field, fieldState }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} />} />
+              </div>
+            </div>
+
+            <div className="grid">
+              <div className="col-12">
+                <p>รายละเอียดคดี</p>
+                <Controller name="owner_address" control={control} render={({ field, fieldState }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} />} />
+              </div>
+            </div>
+
+            <div className="grid">
+              <div className="col-12">
+                <p>แผนเผชิญเหตุ</p>
+                <Controller name="remark" control={control} render={({ field, fieldState }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} />} />
+              </div>
+            </div>
+          </>
+        )}
+
+        <IonButton size="large" expand="block" fill="solid" color="primary" className="mt-3" type="submit">
+          ส่งข้อมูล
+        </IonButton>
+      </form>
+    </Card>
+  );
+}
+
+export default FormManualFound;

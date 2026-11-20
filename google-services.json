@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "45745972019",
+    "project_id": "lpr-alert",
+    "storage_bucket": "lpr-alert.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:45745972019:android:78a5367378516a81955446",
+        "android_client_info": {
+          "package_name": "vision.lpr.mobile.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBI0bEYNS_mKNK_3BlnUFKpjbQ7Wk2rwiY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

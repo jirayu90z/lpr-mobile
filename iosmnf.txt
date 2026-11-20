@@ -1,0 +1,16 @@
+<key>NSCameraUsageDescription</key>
+	<string>Require Camera Access</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Require Location Access</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Require Location Access</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Require Microphone Access</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Require Photo Library Access</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Require Photo Library Access</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
