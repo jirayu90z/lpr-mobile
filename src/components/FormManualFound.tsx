@@ -7,12 +7,13 @@ import { Card } from "primereact/card";
 import { useEffect, useRef, useState } from "react";
 import { Message } from "primereact/message";
 import { IonIcon } from "@ionic/react";
-import { chevronDown, chevronUp, folder } from "ionicons/icons";
+import { chevronDown, chevronUp, folder, image } from "ionicons/icons";
 
 import _ from "lodash";
 import { getAlertConfig } from "../apis/checkbacklist";
 import { FilePicker, PickFilesResult } from "@capawesome/capacitor-file-picker";
 import { ReactZoomPanPinchRef, TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
+import { generateCarImage } from "../apis/carimage";
 
 function FormManualFound({ onSubmitForm }: any) {
   const provinces = provinceOpts.filter((p) => p !== "[ทั้งหมด]").map((p) => ({ label: p, value: p }));
@@ -31,7 +32,7 @@ function FormManualFound({ onSubmitForm }: any) {
   const [imgPlate, setImgPlate] = useState("");
 
   const [errorMsg, setErrorMsg] = useState("");
-  const [gpsInfo, setGpsInfo] = useState("");
+  // const [gpsInfo, setGpsInfo] = useState("");
 
   const defaultValues = {
     plateNo: "",
@@ -72,11 +73,13 @@ function FormManualFound({ onSubmitForm }: any) {
   const onSubmit = (data: any) => {
     setIsRequire(false);
 
-    console.log({data})
+    console.log({ data });
 
     if (data.plateNo === "" || data.province === "" || data.blacklistType === "") {
       setIsRequire(true);
       setFocus("plateNo");
+    } else if (imgPlate === "") {
+      presentToast("โปรดอัปโหลดภาพรถหรือสร้างภาพป้ายทะเบียน", "warning");
     } else {
       data.image = imgPlate;
       onSubmitForm(data);
@@ -114,8 +117,6 @@ function FormManualFound({ onSubmitForm }: any) {
 
       if (imageUrl) {
         setImgPlate(imageUrl);
-        setGpsInfo("");
-
         transformComponentRef.current?.resetTransform();
         // Can be set to the src of an image now
       }
@@ -145,6 +146,25 @@ function FormManualFound({ onSubmitForm }: any) {
     }
   };
 
+  const onClickCreatePhoto = async () => {
+    const plateNo = watch("plateNo");
+    const province = watch("province");
+    const carType = watch("carType");
+
+    if (plateNo === "") {
+      setIsRequire(true);
+      setFocus("plateNo");
+      return;
+    }
+
+    setIsRequire(false);
+
+    generateCarImage(carType, plateNo, province).then((imageUrl) => {
+      setImgPlate(imageUrl);
+      transformComponentRef.current?.resetTransform();
+    });
+  };
+
   useEffect(() => {
     setTimeout(() => {
       setFocus("plateNo");
@@ -165,23 +185,40 @@ function FormManualFound({ onSubmitForm }: any) {
         <div className="grid">
           <div className="col-6">
             <p>ทะเบียนรถ</p>
-            <Controller name="plateNo" control={control} render={({ field, fieldState }) => <InputText id={field.name} {...field} autoFocus className="w-full p-inputtext-sm" style={{ color: "black" }} placeholder="(ต้องระบุ)" invalid={isRequire} />} />
+            <Controller
+              name="plateNo"
+              control={control}
+              render={({ field, fieldState }) => <InputText id={field.name} {...field} autoFocus className="w-full p-inputtext-sm" style={{ color: "black" }} placeholder="(ต้องระบุ)" invalid={isRequire} />}
+            />
           </div>
           <div className="col-6">
             <p>จังหวัด-หน่วยงาน</p>
-            <Controller name="province" control={control} render={({ field, fieldState }) => <Dropdown id={field.name} {...field} options={provinces} optionLabel="label" className="w-full p-inputtext-sm" filter placeholder="(ต้องระบุ)" invalid={isRequire} />} />
+            <Controller
+              name="province"
+              control={control}
+              render={({ field, fieldState }) => <Dropdown id={field.name} {...field} options={provinces} optionLabel="label" className="w-full p-inputtext-sm" filter placeholder="(ต้องระบุ)" invalid={isRequire} />}
+            />
           </div>
 
           <div className="col-12">
             <p>การเฝ้าระวัง</p>
-            <Controller name="blacklistType" control={control} render={({ field, fieldState }) => <Dropdown id={field.name} {...field} options={typeBlacklistOpts} optionLabel="label" className="w-full p-inputtext-sm" placeholder="(ต้องระบุ)" invalid={isRequire} />} />
+            <Controller
+              name="blacklistType"
+              control={control}
+              render={({ field, fieldState }) => <Dropdown id={field.name} {...field} options={typeBlacklistOpts} optionLabel="label" className="w-full p-inputtext-sm" placeholder="(ต้องระบุ)" invalid={isRequire} />}
+            />
           </div>
 
           <div className="col-12">
-            <div className="row">
-              <div className="col-6 col-offset-3">
-                 <IonButton onClick={onClickImportPhoto} expand="block" color="light" style={{ height: "5em" }}>
-                  <IonIcon icon={folder}></IonIcon>&nbsp;อัพโหลดรูปภาพ
+            <div className="grid">
+              <div className="col-5 col-offset-1">
+                <IonButton onClick={onClickImportPhoto} expand="block" color="light" style={{ height: "4em" }}>
+                  <IonIcon icon={folder}></IonIcon>&nbsp;อัปโหลดรูปภาพ
+                </IonButton>
+              </div>
+              <div className="col-5">
+                <IonButton onClick={onClickCreatePhoto} expand="block" color="light" style={{ height: "4em" }}>
+                  <IonIcon icon={image}></IonIcon>&nbsp;สร้างรูปภาพจำลองทะเบียนรถ
                 </IonButton>
               </div>
             </div>
@@ -261,6 +298,10 @@ function FormManualFound({ onSubmitForm }: any) {
           ส่งข้อมูล
         </IonButton>
       </form>
+
+      <div style={{ display: "none" }}>
+        <canvas id="blacklist_canvas"></canvas>
+      </div>
     </Card>
   );
 }

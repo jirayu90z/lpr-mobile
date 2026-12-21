@@ -57,13 +57,14 @@ const NotificationPage: React.FC = () => {
           router.push("/notification/" + dataId, "forward", "push");
         }}
       >
-        <IonThumbnail slot="start" style={{ width: "150px" }}>
+        <IonThumbnail slot="start" style={{ width: "120px" }} >
           <img
             src={`${image && image !== "" ? image : "/img/loadplate.jpg"}`}
             onError={({ currentTarget }) => {
               currentTarget.onerror = null; // prevents looping
               currentTarget.src = "/img/loadplate.jpg";
             }}
+  
           />
         </IonThumbnail>
         <IonLabel>

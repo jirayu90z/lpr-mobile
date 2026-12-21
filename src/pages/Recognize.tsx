@@ -15,7 +15,6 @@ import { allowCamera, allowGeolocation } from "../apis/permissions";
 import { recogProvince } from "../utils/masterData";
 import { Geolocation } from "@capacitor/geolocation";
 import { FilePicker, PickFilesResult } from "@capawesome/capacitor-file-picker";
-// import { Camera } from "@capacitor/camera"
 
 import TabMenu from "../components/TabMenu";
 import CameraView from "../components/CameraView";

@@ -221,7 +221,7 @@ const DashboardMini: React.FC<ContainerProps> = () => {
                         <tr key={i}>
                           <td className="td_left">{car.cartype}</td>
                           <td className="td_right">{(car.amount || 0).toLocaleString("th-TH")}</td>
-                          <td className="td_right">{(car.percent || 0).toFixed(2)}%</td>
+                          <td className="td_right font-bold">{(car.percent || 0).toFixed(2)}%</td>
                         </tr>
                       ))}
                     </tbody>

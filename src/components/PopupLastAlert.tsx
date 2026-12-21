@@ -56,7 +56,7 @@ function PopupLastAlert({ id }: any) {
           </IonText>
 
           <div className="text-center" style={{ minHeight: "260px" }}>
-            <img src={data.t_image_plate ? `data:image/jpeg;base64,${data.t_image_plate}` : ""} style={{ maxWidth: "200px" }} />
+            <img src={data.t_image_plate ? `data:image/jpeg;base64,${data.t_image_plate}` : "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="} style={{ maxWidth: "200px" }} />
             <br />
             <img
               src={data.t_image_car ? `data:image/jpeg;base64,${data.t_image_car}` : "/img/loadplate.jpg"}

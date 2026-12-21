@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { getTransactDetail } from "../apis/alldata";
 import { dateFormat } from "../utils/format";
 import noplate from "../images/noplate.jpg";
+import nocar from "../images/loadcar.jpg";
 import { speakThaiSpace, textToSpeech } from "../apis/notification";
 import PlateResult from "./PlateResult2";
 
@@ -21,10 +22,9 @@ function PopupDetailPlate({ id }: any) {
           if (res.status === 200) {
             console.log(res.data);
             if (res.data.length > 0) {
-              setData(res.data[0])
-              if (res.data[0].plate_number !== "ไม่ทราบป้ายทะเบียนรถ")
-                textToSpeech(speakThaiSpace(res.data[0].plate_number) + "  " + res.data[0].province_organization)
-            };
+              setData(res.data[0]);
+              if (res.data[0].plate_number !== "ไม่ทราบป้ายทะเบียนรถ") textToSpeech(speakThaiSpace(res.data[0].plate_number) + "  " + res.data[0].province_organization);
+            }
           }
         })
         .finally(() => {
@@ -35,7 +35,7 @@ function PopupDetailPlate({ id }: any) {
         });
     }
 
-    return () => { };
+    return () => {};
   }, [id]);
 
   return (
@@ -53,16 +53,16 @@ function PopupDetailPlate({ id }: any) {
 
             <div className="text-center">
               <img
-                src={data.image_plate ? `${data.image_plate}` : noplate}
+                src={data.image_plate ? `${data.image_plate}` : data.plate_number === "ไม่ทราบป้ายทะเบียนรถ" ? "/img/loadplate.jpg" : "/img/loadcar.jpg"}
                 style={{ maxWidth: "240px" }}
                 onError={({ currentTarget }) => {
                   currentTarget.onerror = null; // prevents looping
-                  currentTarget.src = "/img/loadplate.jpg";
+                  currentTarget.src = "/img/loadcar.jpg";
                 }}
               />
               <br />
               <img
-                src={data.image_car ? `${data.image_car}` : ""}
+                src={data.image_car ? `${data.image_car}` : "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="}
                 style={{ maxHeight: "200px" }}
                 onError={({ currentTarget }) => {
                   currentTarget.onerror = null; // prevents looping
@@ -132,7 +132,8 @@ function PopupDetailPlate({ id }: any) {
                 ไปยังนำทาง
               </IonButton>
             </div>
-          </div></div>
+          </div>
+        </div>
       )}
     </div>
   );
