@@ -1,18 +1,20 @@
-import React, { useEffect, useState } from "react";
 import { IonCol, IonGrid, IonRow, IonText, useIonRouter } from "@ionic/react";
-import { convertField, dateFormatSpace } from "../utils/format";
-import { MultiSelect } from "primereact/multiselect";
-import { getTransactBySide } from "../apis/alldata";
 import _ from "lodash";
-import { getSites } from "../apis/masterdata";
-import PlateResult from "./PlateResult2";
+import { MultiSelect } from "primereact/multiselect";
+import React, { useEffect, useState } from "react";
+
+import { getTransactBySide } from "../apis/alldata";
 import { getLastTransactId } from "../apis/checkbacklist";
+import { getSites } from "../apis/masterdata";
+import { convertField, dateFormatSpace } from "../utils/format";
 import { typePlateOpts } from "../utils/masterData";
+
+import PlateResult from "./PlateResult2";
 
 let loopRealTime: any = null;
 let lastTransactionId: any = 0;
 
-function RealtimeVehicle() {
+function RealtimeVehicle(): any {
   const router = useIonRouter();
   const [selectedCities, setSelectedCities] = useState([]);
   const [allGate, setAllGate] = useState([]);

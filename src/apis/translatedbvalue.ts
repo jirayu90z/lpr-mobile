@@ -1,4 +1,4 @@
-var cartypedict:any = {
+const cartypedict:any = {
   Car: "รถยนต์",
   Sedan: "รถยนต์",
   MPV: "รถยนต์",
@@ -48,7 +48,7 @@ var cartypedict:any = {
   "-": "ไม่ทราบประเภทรถ",
 };
 
-var carbranddict:any  = {
+const carbranddict:any  = {
   ChangAn1: "ChangAn",
   ChangAn2: "ChangAn",
   Chery2: "Chery",
@@ -66,7 +66,7 @@ var carbranddict:any  = {
   "": "ไม่ทราบยี่ห้อ",
 };
 
-var carcolordict:any  = {
+const carcolordict:any  = {
   White: "ขาว",
   Black: "ดำ",
   Blue: "น้ำเงิน",
@@ -98,7 +98,7 @@ var carcolordict:any  = {
   Unknown: "ไม่ทราบสี",
 };
 
-var platetypedict:any  = {
+const platetypedict:any  = {
   White: "ป้ายพื้นสีขาว",
   Yellow: "ป้ายพื้นสีเหลือง",
   Red: "ป้ายพื้นสีแดง",
@@ -125,43 +125,43 @@ var platetypedict:any  = {
   "": "ไม่ทราบประเภทป้าย",
 };
 
-var unknowntypedictplate:any  = {
+const unknowntypedictplate:any  = {
   Unknown: "ไม่ทราบป้ายทะเบียนรถ",
   UNKNOWN: "ไม่ทราบป้ายทะเบียนรถ",
   "": "ไม่ทราบป้ายทะเบียนรถ",
   "-": "ไม่ทราบป้ายทะเบียนรถ",
 };
 
-var unknowntypedictprov:any  = {
+const unknowntypedictprov:any  = {
   Unknown: "ไม่ทราบจังหวัด",
   UNKNOWN: "ไม่ทราบจังหวัด",
   "": "ไม่ทราบจังหวัด",
   "-": "ไม่ทราบจังหวัด",
 };
 
-const translatecartype = (input:any) => {
+const translatecartype = (input:any): string => {
   if (input in cartypedict) return cartypedict[input];
   else return input;
 };
-const translatecarcolor = (input:any) => {
+const translatecarcolor = (input:any): string => {
   if (input in carcolordict) return carcolordict[input];
   else return input;
 };
-const translateplatetype = (input:any) => {
+const translateplatetype = (input:any): string => {
   if (input in platetypedict) return platetypedict[input];
   else return input;
 };
 
-const translatecarbrand = (input:any) => {
+const translatecarbrand = (input:any): string => {
   if (input in carbranddict) return carbranddict[input];
   else return input;
 };
 
-const translateprovince = (input:any) => {
+const translateprovince = (input:any): string => {
   if (input in unknowntypedictprov) return unknowntypedictprov[input];
   else return input;
 };
-const translateplatenum = (input:any) => {
+const translateplatenum = (input:any): string => {
   if (input in unknowntypedictplate) return unknowntypedictplate[input];
   else return input;
 };

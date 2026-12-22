@@ -1,21 +1,23 @@
-import { InputText } from "primereact/inputtext";
-import { Dropdown } from "primereact/dropdown";
-import { provinceOpts, typePlateOpts2, typeCarOpts2, colorCarOpts } from "../utils/masterData";
-import { IonButton, IonText, isPlatform, useIonToast } from "@ionic/react";
-import { useForm, Controller } from "react-hook-form";
-import { Card } from "primereact/card";
-import { useEffect, useRef, useState } from "react";
-import { Message } from "primereact/message";
-import { IonIcon } from "@ionic/react";
+
+import type { PickFilesResult } from "@capawesome/capacitor-file-picker";
+import { FilePicker } from "@capawesome/capacitor-file-picker";
+import { IonIcon, IonButton, IonText, isPlatform, useIonToast } from "@ionic/react";
 import { chevronDown, chevronUp, folder, image } from "ionicons/icons";
-
 import _ from "lodash";
-import { getAlertConfig } from "../apis/checkbacklist";
-import { FilePicker, PickFilesResult } from "@capawesome/capacitor-file-picker";
-import { ReactZoomPanPinchRef, TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
-import { generateCarImage } from "../apis/carimage";
+import { Card } from "primereact/card";
+import { Dropdown } from "primereact/dropdown";
+import { InputText } from "primereact/inputtext";
+import { Message } from "primereact/message";
+import { useEffect, useRef, useState } from "react";
+import { useForm, Controller } from "react-hook-form";
+import type { ReactZoomPanPinchRef} from "react-zoom-pan-pinch";
+import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
 
-function FormManualFound({ onSubmitForm }: any) {
+import { generateCarImage } from "../apis/carimage";
+import { getAlertConfig } from "../apis/checkbacklist";
+import { provinceOpts, typePlateOpts2, typeCarOpts2, colorCarOpts } from "../utils/masterData";
+
+function FormManualFound({ onSubmitForm }: any):any {
   const provinces = provinceOpts.filter((p) => p !== "[ทั้งหมด]").map((p) => ({ label: p, value: p }));
   const typePlate = typePlateOpts2.filter((p) => p.label !== "[ทั้งหมด]");
   const colorCarOpt = colorCarOpts.filter((p) => p.label !== "[ทั้งหมด]");
@@ -31,7 +33,7 @@ function FormManualFound({ onSubmitForm }: any) {
 
   const [imgPlate, setImgPlate] = useState("");
 
-  const [errorMsg, setErrorMsg] = useState("");
+ //  const [errorMsg, setErrorMsg] = useState("");
   // const [gpsInfo, setGpsInfo] = useState("");
 
   const defaultValues = {
@@ -50,11 +52,12 @@ function FormManualFound({ onSubmitForm }: any) {
 
   const {
     control,
-    formState: { errors },
+    //formState: { errors },
     handleSubmit,
-    reset,
+    // reset,
     watch,
     setFocus,
+    getValues,
   } = useForm({ defaultValues });
 
   const transformComponentRef = useRef<ReactZoomPanPinchRef | null>(null);
@@ -113,7 +116,7 @@ function FormManualFound({ onSubmitForm }: any) {
     const image = getimage.files[0];
 
     if (_.includes(image.mimeType, "image")) {
-      let imageUrl = `data:${image.mimeType};base64,${image.data}`;
+      const imageUrl = `data:${image.mimeType};base64,${image.data}`;
 
       if (imageUrl) {
         setImgPlate(imageUrl);
@@ -147,9 +150,9 @@ function FormManualFound({ onSubmitForm }: any) {
   };
 
   const onClickCreatePhoto = async () => {
-    const plateNo = watch("plateNo");
-    const province = watch("province");
-    const carType = watch("carType");
+    const plateNo = getValues("plateNo");
+    const province = getValues("province");
+    const carType = getValues("carType");
 
     if (plateNo === "") {
       setIsRequire(true);
@@ -188,7 +191,7 @@ function FormManualFound({ onSubmitForm }: any) {
             <Controller
               name="plateNo"
               control={control}
-              render={({ field, fieldState }) => <InputText id={field.name} {...field} autoFocus className="w-full p-inputtext-sm" style={{ color: "black" }} placeholder="(ต้องระบุ)" invalid={isRequire} />}
+              render={({ field,  }) => <InputText id={field.name} {...field} autoFocus className="w-full p-inputtext-sm" style={{ color: "black" }} placeholder="(ต้องระบุ)" invalid={isRequire} />}
             />
           </div>
           <div className="col-6">
@@ -196,7 +199,7 @@ function FormManualFound({ onSubmitForm }: any) {
             <Controller
               name="province"
               control={control}
-              render={({ field, fieldState }) => <Dropdown id={field.name} {...field} options={provinces} optionLabel="label" className="w-full p-inputtext-sm" filter placeholder="(ต้องระบุ)" invalid={isRequire} />}
+              render={({ field,  }) => <Dropdown id={field.name} {...field} options={provinces} optionLabel="label" className="w-full p-inputtext-sm" filter placeholder="(ต้องระบุ)" invalid={isRequire} />}
             />
           </div>
 
@@ -205,7 +208,7 @@ function FormManualFound({ onSubmitForm }: any) {
             <Controller
               name="blacklistType"
               control={control}
-              render={({ field, fieldState }) => <Dropdown id={field.name} {...field} options={typeBlacklistOpts} optionLabel="label" className="w-full p-inputtext-sm" placeholder="(ต้องระบุ)" invalid={isRequire} />}
+              render={({ field,  }) => <Dropdown id={field.name} {...field} options={typeBlacklistOpts} optionLabel="label" className="w-full p-inputtext-sm" placeholder="(ต้องระบุ)" invalid={isRequire} />}
             />
           </div>
 
@@ -252,43 +255,43 @@ function FormManualFound({ onSubmitForm }: any) {
             <div className="grid">
               <div className="col-6">
                 <p>ประเภทป้าย</p>
-                <Controller name="plateType" control={control} render={({ field, fieldState }) => <Dropdown id={field.name} {...field} options={typePlate} optionLabel="label" className="w-full p-inputtext-sm" />} />
+                <Controller name="plateType" control={control} render={({ field,  }) => <Dropdown id={field.name} {...field} options={typePlate} optionLabel="label" className="w-full p-inputtext-sm" />} />
               </div>
               <div className="col-6">
                 <p>ประเภทรถ</p>
-                <Controller name="carType" control={control} render={({ field, fieldState }) => <Dropdown id={field.name} {...field} options={typeCarOpt} optionLabel="label" className="w-full p-inputtext-sm" />} />
+                <Controller name="carType" control={control} render={({ field,  }) => <Dropdown id={field.name} {...field} options={typeCarOpt} optionLabel="label" className="w-full p-inputtext-sm" />} />
               </div>
             </div>
 
             <div className="grid">
               <div className="col-6">
                 <p>ยี่ห้อรถ</p>
-                <Controller name="carBrand" control={control} render={({ field, fieldState }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} />} />
+                <Controller name="carBrand" control={control} render={({ field,  }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} />} />
               </div>
               <div className="col-6">
                 <p>สีรถ</p>
-                <Controller name="carColor" control={control} render={({ field, fieldState }) => <Dropdown id={field.name} {...field} options={colorCarOpt} optionLabel="label" className="w-full p-inputtext-sm" />} />
+                <Controller name="carColor" control={control} render={({ field,  }) => <Dropdown id={field.name} {...field} options={colorCarOpt} optionLabel="label" className="w-full p-inputtext-sm" />} />
               </div>
             </div>
 
             <div className="grid">
               <div className="col-12">
                 <p>เจ้าของเรื่อง</p>
-                <Controller name="owner_name" control={control} render={({ field, fieldState }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} />} />
+                <Controller name="owner_name" control={control} render={({ field,  }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} />} />
               </div>
             </div>
 
             <div className="grid">
               <div className="col-12">
                 <p>รายละเอียดคดี</p>
-                <Controller name="owner_address" control={control} render={({ field, fieldState }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} />} />
+                <Controller name="owner_address" control={control} render={({ field,  }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} />} />
               </div>
             </div>
 
             <div className="grid">
               <div className="col-12">
                 <p>แผนเผชิญเหตุ</p>
-                <Controller name="remark" control={control} render={({ field, fieldState }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} />} />
+                <Controller name="remark" control={control} render={({ field,  }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} />} />
               </div>
             </div>
           </>

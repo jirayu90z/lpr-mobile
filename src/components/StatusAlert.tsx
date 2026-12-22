@@ -1,11 +1,12 @@
+import type { IonModalCustomEvent, OverlayEventDetail } from "@ionic/core";
 import { IonButton, IonButtons, IonContent, IonHeader, IonModal, IonToolbar, useIonRouter } from "@ionic/react";
 import { useEffect, useRef, useState } from "react";
-import { IonModalCustomEvent, OverlayEventDetail } from "@ionic/core";
-import PopupLastAlert from "./PopupLastAlert";
+
 import CheckAlert from "./CheckAlert";
+import PopupLastAlert from "./PopupLastAlert";
 
 
-function StatusAlert() {
+function StatusAlert(): any {
   const [display, setDisplay] = useState<boolean>(false);
 
   const [isOpenAlert, setIsOpenAlert] = useState(false);
@@ -23,6 +24,7 @@ function StatusAlert() {
   }, []);
 
   function onWillDismiss(ev: IonModalCustomEvent<OverlayEventDetail<any>>): void {
+    console.log("onWillDismiss", ev.detail.data, ev.detail.role);
     setAlertId(0);
   }
 

@@ -1,23 +1,25 @@
 import { IonButton, IonText, useIonLoading, IonRow, IonCol } from "@ionic/react";
-import PropTypes from "prop-types";
-import { useEffect, useState } from "react";
-import { getBlacklistDetail } from "../apis/alldata";
-import { dateFormat } from "../utils/format";
-import { colorCarSearchOpts, typePlateOpts, typeCarOpts } from "../utils/masterData";
 // import noplate from "../images/noplate.jpg";
 import _ from "lodash";
-import PlateResult from "./PlateResult2";
-import { getAlertType } from "../apis/checkbacklist";
+import PropTypes from "prop-types";
+import { useEffect, useState } from "react";
 
-function PopupBlacklist({ id }: any) {
+import { getBlacklistDetail } from "../apis/alldata";
+import { getAlertType } from "../apis/checkbacklist";
+import { dateFormat } from "../utils/format";
+import { colorCarSearchOpts, typePlateOpts, typeCarOpts } from "../utils/masterData";
+
+import PlateResult from "./PlateResult2";
+
+function PopupBlacklist({ id }: any): any {
   const [data, setData] = useState<any>({});
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
   const [present, dismiss] = useIonLoading();
 
   useEffect(() => {
     if (id) {
-      setLoading(true);
       present({ message: "กำลังโหลด..." });
+      // setLoading(true);
       getBlacklistDetail(id)
         .then((res) => {
           if (res.status === 200) {

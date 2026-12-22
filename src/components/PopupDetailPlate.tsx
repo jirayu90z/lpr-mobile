@@ -1,21 +1,23 @@
 import { IonButton, IonText, useIonLoading, IonRow, IonCol } from "@ionic/react";
 import PropTypes from "prop-types";
 import { useEffect, useState } from "react";
+
 import { getTransactDetail } from "../apis/alldata";
-import { dateFormat } from "../utils/format";
-import noplate from "../images/noplate.jpg";
-import nocar from "../images/loadcar.jpg";
 import { speakThaiSpace, textToSpeech } from "../apis/notification";
+import nocar from "../images/loadcar.jpg";
+import noplate from "../images/noplate.jpg";
+import { dateFormat } from "../utils/format";
+
 import PlateResult from "./PlateResult2";
 
-function PopupDetailPlate({ id }: any) {
+function PopupDetailPlate({ id }: any):any {
   const [data, setData] = useState<any>({});
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
   const [present, dismiss] = useIonLoading();
 
   useEffect(() => {
     if (id) {
-      setLoading(true);
+      //setLoading(true);
       present({ message: "กำลังโหลด..." });
       getTransactDetail(id)
         .then((res) => {

@@ -1,7 +1,7 @@
-import { Navigate } from "react-router-dom";
+import { SplashScreen } from "@capacitor/splash-screen";
 import { IonApp, IonRouterOutlet, setupIonicReact, IonRoute } from "@ionic/react";
 import { IonReactRouter } from "@ionic/react-router";
-import { SplashScreen } from "@capacitor/splash-screen";
+import { Navigate } from "react-router-dom";
 // import Home from "./pages/LiveView";
 
 /* Core CSS required for Ionic components to work properly */
@@ -27,21 +27,21 @@ import "primereact/resources/themes/md-light-indigo/theme.css";
 import "primeflex/primeflex.css";
 import "./theme/custom.css";
 
+import { getAuthToken } from "./apis/auth";
 import Dashboard from "./pages/Dashboard";
-import LoginPage from "./pages/Login";
-import ReportPage from "./pages/Report";
-import MapPage from "./pages/Map";
-import RecognizePage from "./pages/Recognize";
-import SearchPage from "./pages/Search";
-import NotificationPage from "./pages/Notification";
 import LiveCctvPage from "./pages/LiveCCTV";
-import MorePage from "./pages/More";
+import LoginPage from "./pages/Login";
 import MainPage from "./pages/Main";
+import MapPage from "./pages/Map";
+import MorePage from "./pages/More";
+import NewsPage from "./pages/News";
+import NotificationPage from "./pages/Notification";
+import NotificationDetailPage from "./pages/NotificationDetail";
+import RecognizePage from "./pages/Recognize";
+import ReportPage from "./pages/Report";
+import SearchPage from "./pages/Search";
 import SearchAlertPage from "./pages/SearchAlert";
 import SearchTransactPage from "./pages/SearchTransact";
-import NewsPage from "./pages/News";
-import NotificationDetailPage from "./pages/NotificationDetail";
-import { getAuthToken } from "./apis/auth";
 
 // Show the splash for two seconds and then automatically hide it:
 SplashScreen.show({

@@ -14,13 +14,11 @@ import {
   IonButton,
   IonModal,
 } from "@ionic/react";
-
-import MenuContainer from "../components/MenuContainer";
-
-
 import { useState } from "react";
-import SelectDateTime from "../components/SelectDateTime";
+
 import FormDemo from "../components/FormDemo";
+import MenuContainer from "../components/MenuContainer";
+import SelectDateTime from "../components/SelectDateTime";
 import StatusAlert from "../components/StatusAlert";
 
 const AlertPage: React.FC = () => {

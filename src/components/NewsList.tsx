@@ -3,14 +3,14 @@ import {
   IonCardContent,
   IonCardHeader,
   IonCardSubtitle,
-  IonCardTitle,
+
   IonCol,
   IonGrid,
   IonRow,
   IonText,
 } from "@ionic/react";
 
-function NewsList() {
+function NewsList():any {
   return (
     <div style={{ padding: "0.5em", background: "#FFEDED" }}>
       <IonGrid>

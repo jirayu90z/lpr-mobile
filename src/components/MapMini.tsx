@@ -1,25 +1,70 @@
-import { useEffect } from "react";
-import { Map, View, Feature, Overlay } from "ol";
-import { MultiLineString, Point } from "ol/geom";
-import { fromLonLat } from "ol/proj";
-import TileLayer from "ol/layer/Tile";
-import OSM from "ol/source/OSM";
-import "ol/ol.css";
-import VectorLayer from "ol/layer/Vector";
-import VectorSource from "ol/source/Vector";
-import Style from "ol/style/Style";
-import Icon from "ol/style/Icon";
-import { Text, Fill, Stroke } from "ol/style";
-import { Projection } from "ol/proj";
-import "../css/OpenLayer.css";
 import _ from "lodash";
+import { Map, View, Feature, } from "ol";
+import { Point } from "ol/geom";
+import TileLayer from "ol/layer/Tile";
+import VectorLayer from "ol/layer/Vector";
+import { fromLonLat } from "ol/proj";
+import OSM from "ol/source/OSM";
+import VectorSource from "ol/source/Vector";
+import { Text, Fill, Stroke } from "ol/style";
+import Icon from "ol/style/Icon";
+import Style from "ol/style/Style";
+import { useEffect } from "react";
+
+import "ol/ol.css";
+
+
+import "../css/OpenLayer.css";
+
+
 import { getServer } from "../apis/server";
 
 let mapOlGlobal: any;
-let animateMarker: any;
+//let animateMarker: any;
 
-function MapMini({ marker }: any) {
+function MapMini({ marker }: any): any {
   const OSMapUrl = getServer() + ":" + import.meta.env.VITE_OSMAP_PORT;
+
+  function computeCctvStyle(feature: any) {
+    return new Style({
+      image: new Icon({
+        anchor: [0.5, 1],
+        anchorXUnits: "fraction",
+        anchorYUnits: "fraction",
+        src: "/img/point.png",
+      }),
+      text: new Text({
+        font: "12px helvetica,sans-serif",
+        text: feature.get("name"),
+        fill: new Fill({
+          color: "#000",
+        }),
+        stroke: new Stroke({
+          color: "#fff",
+          width: 2,
+        }),
+        offsetX: 10,
+      }),
+    });
+  }
+
+  function add_map_point_cctv(lat: string, lng: string, text: string, num: string) {
+    const feat = new Feature({
+      geometry: new Point(fromLonLat([parseFloat(lng), parseFloat(lat)])),
+      text: text,
+      name: num.toString(),
+    });
+    const style = computeCctvStyle(feat);
+    feat.setStyle(style);
+    const vectorLayer = new VectorLayer({
+      source: new VectorSource({
+        features: [feat],
+      }),
+    });
+    mapOlGlobal.addLayer(vectorLayer);
+  }
+
+
   useEffect(() => {
     setTimeout(() => {
       const osmLayer = new TileLayer({
@@ -48,7 +93,7 @@ function MapMini({ marker }: any) {
       console.log([defaultLon, defaultLat]);
 
       mapOl.on("pointermove", function (evt: any) {
-        var hit = mapOl.forEachFeatureAtPixel(evt.pixel, function () {
+        const hit = mapOl.forEachFeatureAtPixel(evt.pixel, function () {
           return true;
         });
         if (hit) {
@@ -64,44 +109,7 @@ function MapMini({ marker }: any) {
     return () => mapOlGlobal.setTarget(null);
   }, []);
 
-  function computeCctvStyle(feature: any) {
-    return new Style({
-      image: new Icon({
-        anchor: [0.5, 1],
-        anchorXUnits: "fraction",
-        anchorYUnits: "fraction",
-        src: "/img/point.png",
-      }),
-      text: new Text({
-        font: "12px helvetica,sans-serif",
-        text: feature.get("name"),
-        fill: new Fill({
-          color: "#000",
-        }),
-        stroke: new Stroke({
-          color: "#fff",
-          width: 2,
-        }),
-        offsetX: 10,
-      }),
-    });
-  }
 
-  function add_map_point_cctv(lat: string, lng: string, text: string, num: string) {
-    var feat = new Feature({
-      geometry: new Point(fromLonLat([parseFloat(lng), parseFloat(lat)])),
-      text: text,
-      name: num.toString(),
-    });
-    var style = computeCctvStyle(feat);
-    feat.setStyle(style);
-    var vectorLayer = new VectorLayer({
-      source: new VectorSource({
-        features: [feat],
-      }),
-    });
-    mapOlGlobal.addLayer(vectorLayer);
-  }
 
   return (
     <>

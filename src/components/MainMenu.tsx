@@ -1,7 +1,9 @@
-import React from "react";
 import { IonButton, IonGrid, IonCol, IonRow, IonText } from "@ionic/react";
+
+
 import { getIsMockupData, getPermissions } from "../apis/config";
-function MainMenu() {
+
+function MainMenu():any {
   const user: any = getPermissions();
 
   return (

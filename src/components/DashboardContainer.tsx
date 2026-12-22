@@ -1,11 +1,12 @@
 import { IonButton, IonCard, IonCardContent, IonCol, IonGrid, IonRow, IonText } from "@ionic/react";
 import "../css/ExploreContainer.css";
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement } from "chart.js";
-import { Bar, Pie } from "react-chartjs-2";
-import { useState, useEffect } from "react";
-import { getDashboard, getDashboardConfig } from "../apis/dashboard";
 import _ from "lodash";
+import { useState, useEffect } from "react";
+import { Bar, Pie } from "react-chartjs-2";
+
 import { getConfigSession } from "../apis/auth";
+import { getDashboard, getDashboardConfig } from "../apis/dashboard";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement);
 
@@ -28,7 +29,10 @@ const DashboardContainer: React.FC<ContainerProps> = () => {
   const [textToDate, setTextToDate] = useState("");
   const [day, setDay] = useState(0);
 
-  const [checkDuration, setCheckDuration] = useState<any>([]);
+  const [checkDuration] = useState<any>(() => {
+    const globalDashboardConfig = JSON.parse(getDashboardConfig());
+    return (globalDashboardConfig.duration ?? []).map((d: any) => d.value);
+  });
 
   const [groupAlert, setGroupAlert] = useState([]);
 
@@ -83,7 +87,7 @@ const DashboardContainer: React.FC<ContainerProps> = () => {
     const rangeTime = parseInt(globalDashboardConfig.hourtime);
 
     // ALERT
-    var alerts = (globalDashboardConfig.alert || []).map((a: any) => {
+    const alerts = (globalDashboardConfig.alert || []).map((a: any) => {
       const alertLabel = globalAlertConfig.find((ga: any) => ga.value === a.value) || {};
       const alertAmount = ((data.amountbyalerts || []).find((da: any) => da.type === a.value) || {}).amount;
       return {
@@ -97,8 +101,8 @@ const DashboardContainer: React.FC<ContainerProps> = () => {
     setGroupAlert(alerts);
 
     // HOUR
-    var amountbyhour: any[] = [];
-    var indexHour = 0;
+    const amountbyhour: any[] = [];
+    let indexHour = 0;
     do {
       amountbyhour.push({ hour: `${indexHour}:00-${indexHour + rangeTime}:00`, amount: 0 });
       indexHour += rangeTime;
@@ -113,7 +117,7 @@ const DashboardContainer: React.FC<ContainerProps> = () => {
 
     // PRROVINCE
     let allProvince = data.amountallprovince;
-    var amountbyprovince = showProvince.map(function (p: any) {
+    let amountbyprovince = showProvince.map(function (p: any) {
       const prov = p.name.replaceAll(/\s+/g, "");
       const f = data.amountbyprovince.filter((d: any) => d.province === prov);
       allProvince = allProvince - (f.length > 0 ? f[0].amount : 0);
@@ -166,13 +170,10 @@ const DashboardContainer: React.FC<ContainerProps> = () => {
     setResultData(data);
   }
 
+  
+
   useEffect(() => {
     changeDashboardDay(0);
-
-    const globalDashboardConfig = JSON.parse(getDashboardConfig());
-    const durations = (globalDashboardConfig.duration ?? []).map((d: any) => d.value);
-    setCheckDuration(durations);
-
     return () => {};
   }, []);
 

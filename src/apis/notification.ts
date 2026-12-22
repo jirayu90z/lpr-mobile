@@ -1,12 +1,13 @@
-import { isPlatform } from "@ionic/react";
 import { PushNotifications } from "@capacitor/push-notifications";
 import { FCM } from "@capacitor-community/fcm";
 import { TextToSpeech } from "@capacitor-community/text-to-speech";
+import { isPlatform } from "@ionic/react";
 import axios from "axios";
 
-import { getAlertType, getLastAlertDetailById, getLastAlertId } from "./checkbacklist";
-import { getServer } from "./server";
 import { getYamlConfig } from "./alldata";
+import { getAlertType, getLastAlertId } from "./checkbacklist";
+import { getServer } from "./server";
+
 const port = import.meta.env.VITE_API_PORT;
 const headers = { "Content-Type": "application/x-www-form-urlencoded" };
 
@@ -15,7 +16,7 @@ let intervalRun: any;
 
 let push_notification_topic = "lpralert_";
 
-var lastAlertId: any = null;
+let lastAlertId: any = null;
 
 // export async function scheduleNotifications(msg: string) {
 //   console.log("Local Notification Running ...", msg);
@@ -53,7 +54,7 @@ var lastAlertId: any = null;
 //   });
 // }
 
-export function speakThaiSpace(text: any) {
+export function speakThaiSpace(text: any): string {
   text = text.split("");
   text = text.map((t: string) => {
     // if(/[ศ]/g.test(t)) return `(${t}อ)`
@@ -63,7 +64,7 @@ export function speakThaiSpace(text: any) {
   return text.join(" ");
 }
 
-export async function textToSpeech(text: string) {
+export async function textToSpeech(text: string): Promise<void> {
   // const { languages } = await TextToSpeech.getSupportedLanguages()
   console.log("Speak TTS:", text);
 
@@ -85,7 +86,7 @@ export async function textToSpeech(text: string) {
   }
 }
 
-export function sendPushNotificationAlert(title: string, body: string, image: string = "") {
+export function sendPushNotificationAlert(title: string, body: string, image: string = ""): void {
   const api = axios.create({ baseURL: getServer() + ":" + port, headers: headers });
   api.post("/pushNotification", {
     title,
@@ -118,7 +119,7 @@ function checkForAlerts() {
   });
 }
 
-export function startNotification() {
+export function startNotification() : void {
   // timerNoti = setInterval(() => {
   //   scheduleNotifications("ทดสอบแจ้งเตือน");
   // }, 60000);
@@ -127,7 +128,7 @@ export function startNotification() {
   }, 3000);
 }
 
-export async function stopNotification() {
+export async function stopNotification() : Promise<void> {
   clearInterval(timerNoti);
   clearInterval(intervalRun);
   timerNoti = null;
@@ -137,7 +138,7 @@ export async function stopNotification() {
   await unSubsctibeFcm();
 }
 
-export const addPushNotificationsListeners = async () => {
+export const addPushNotificationsListeners = async () : Promise<void> => {
   // const yamlConfigRes = await getYamlConfig();
   // if (yamlConfigRes.status === 200) {
   //   const yamlConfig = yamlConfigRes.data;
@@ -156,6 +157,7 @@ export const addPushNotificationsListeners = async () => {
 
     FCM.subscribeTo({ topic: push_notification_topic })
       .then((r) => {
+        console.log(JSON.stringify(r));
         console.log(`subscribed to topic : ` + push_notification_topic);
         window.localStorage.setItem("noti_topic", push_notification_topic);
 
@@ -177,7 +179,7 @@ export const addPushNotificationsListeners = async () => {
   });
 };
 
-export const registerNotifications = async () => {
+export const registerNotifications = async () : Promise<void> => {
   console.log("===RUN SUBSCRIBE FCM===");
   const yamlConfigRes = await getYamlConfig();
 
@@ -205,7 +207,7 @@ export const registerNotifications = async () => {
   }
 };
 
-export const unSubsctibeFcm = async () => {
+export const unSubsctibeFcm = async (): Promise<void> => {
   if (isPlatform("ios") || isPlatform("android")) {
     console.log("===RUN UNSUBSCRIBE FCM===");
     try {
@@ -222,7 +224,7 @@ export const unSubsctibeFcm = async () => {
   }
 };
 
-const getDeliveredNotifications = async () => {
-  const notificationList = await PushNotifications.getDeliveredNotifications();
-  console.log("delivered notifications", JSON.stringify(notificationList));
-};
+// const getDeliveredNotifications = async () => {
+//   const notificationList = await PushNotifications.getDeliveredNotifications();
+//   console.log("delivered notifications", JSON.stringify(notificationList));
+// };

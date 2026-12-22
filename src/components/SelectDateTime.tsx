@@ -1,6 +1,7 @@
 import { IonButton, IonDatetime } from "@ionic/react";
 import { useState } from "react";
-function SelectDateTime(attr: any) {
+
+function SelectDateTime(attr: any): any {
   const [dateTime, setDateTime]: any = useState("");
   return (
     <div>

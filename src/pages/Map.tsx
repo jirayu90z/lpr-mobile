@@ -1,11 +1,9 @@
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonMenu, IonButtons, IonMenuButton } from "@ionic/react";
-
-import MenuContainer from "../components/MenuContainer";
-
 import { useEffect, useState } from "react";
 
-import MapComponent from "../components/MapComp";
 import { getSites } from "../apis/masterdata";
+import MapComponent from "../components/MapComp";
+import MenuContainer from "../components/MenuContainer";
 import StatusAlert from "../components/StatusAlert";
 
 const MapPage: React.FC = () => {

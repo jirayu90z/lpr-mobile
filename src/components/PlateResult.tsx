@@ -1,6 +1,6 @@
-function convertPlateStyle(platecolor: string) {
-  var color = "#fff";
-  var text = "#000";
+function convertPlateStyle(platecolor: string): { color: string; text: string } {
+  let color = "#fff";
+  let text = "#000";
   switch (platecolor) {
     case "ป้ายพื้นสีขาว":
       color = "#fff";
@@ -36,7 +36,7 @@ function convertPlateStyle(platecolor: string) {
   return { color, text };
 }
 
-function PlateResult({ plate, province, color }: any) {
+function PlateResult({ plate, province, color }: { plate: string; province: string; color: string }): any {
   const style = convertPlateStyle(color);
   return (
     <div className="plate-ui" style={{ textAlign: "center", background: style.color, color: style.text, border: "2px solid #101010", padding: "5px", borderRadius: ".5em" }}>

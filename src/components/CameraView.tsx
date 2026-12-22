@@ -1,15 +1,15 @@
-import { CameraPreview } from "@capacitor-community/camera-preview";
-import { IonButton, useIonToast } from "@ionic/react";
-import { useEffect, useState, useRef } from "react";
 import { ScreenOrientation } from "@capacitor/screen-orientation";
 import { StatusBar } from "@capacitor/status-bar";
+import { CameraPreview } from "@capacitor-community/camera-preview";
+import { IonButton, useIonToast } from "@ionic/react";
+import { useEffect, useState } from "react";
 // import * as cocoSsd from "@tensorflow-models/coco-ssd";
 // import "@tensorflow/tfjs";
 
 let camTimeout: any = null;
-let model: any = null;
+// let model: any = null;
 
-function CameraView({ output }: any) {
+function CameraView({ output }: any): any {
   // async function capturePhotoAndConvertToText(): Promise<void> {
   //   const photo = await CameraPreview.captureSample({
   //     quality: 90,
@@ -27,11 +27,11 @@ function CameraView({ output }: any) {
 
   const [bg, setBg] = useState(true);
 
-  const [tempImg, setTempImg] = useState("");
+  //const [tempImg, setTempImg] = useState("");
 
-  const imageRef = useRef<HTMLImageElement>(null);
+  // const imageRef = useRef<HTMLImageElement>(null);
 
-  const [detectObj, setDetectObj] = useState<any>([]);
+  //const [detectObj, setDetectObj] = useState<any>([]);
 
   const [isCam, setIsCam] = useState<any>(false);
 
@@ -44,44 +44,44 @@ function CameraView({ output }: any) {
     output(photo.value);
   }
 
-  const detectImage = async () => {
-    console.log({ model, imageRef });
-    if (!model || !imageRef.current) return;
+  // const detectImage = async () => {
+  //   console.log({ model, imageRef });
+  //   if (!model || !imageRef.current) return;
 
-    try {
-      const img = imageRef.current;
-      const predictions: any[] = await model.detect(img);
+  //   try {
+  //     const img = imageRef.current;
+  //     const predictions: any[] = await model.detect(img);
 
-      console.log(JSON.stringify({ predictions }));
-      setDetectObj((predictions ?? []).filter((p) => ["car", "motorcycle", "bus", "truck"].includes(p.class)));
-    } catch (error) {
-      console.log(JSON.stringify({ error }));
-    }
+  //     console.log(JSON.stringify({ predictions }));
+  //     setDetectObj((predictions ?? []).filter((p) => ["car", "motorcycle", "bus", "truck"].includes(p.class)));
+  //   } catch (error) {
+  //     console.log(JSON.stringify({ error }));
+  //   }
 
-    // Draw bounding boxes
-    // drawPredictions(predictions, img);
-  };
+  //   // Draw bounding boxes
+  //   // drawPredictions(predictions, img);
+  // };
 
-  async function detectFrame() {
-    try {
-      const tempImage = await CameraPreview.captureSample({ quality: 85 });
-      setTempImg("data:image/jpeg;base64," + tempImage.value);
+  // async function detectFrame() {
+  //   try {
+  //     const tempImage = await CameraPreview.captureSample({ quality: 85 });
+  //     setTempImg("data:image/jpeg;base64," + tempImage.value);
 
-      setTimeout(() => {
-        detectImage();
-      }, 50);
-    } catch (error) {
-      console.warn("DETECT: ", error);
-    } finally {
-      // camTimeout = setTimeout(() => {
-      //   detectFrame();
-      // }, 1000);
-    }
-  }
+  //     setTimeout(() => {
+  //       detectImage();
+  //     }, 50);
+  //   } catch (error) {
+  //     console.warn("DETECT: ", error);
+  //   } finally {
+  //     // camTimeout = setTimeout(() => {
+  //     //   detectFrame();
+  //     // }, 1000);
+  //   }
+  // }
 
   useEffect(() => {
-    setIsCam(false);
-    let modelMounted = true;
+    // setIsCam(false);
+    // let modelMounted = true;
     StatusBar.hide();
     ScreenOrientation.lock({ orientation: "landscape" })
       .then(() => {
@@ -110,8 +110,8 @@ function CameraView({ output }: any) {
         toast({ message: "Camera Error", duration: 1000, color: "danger" });
       });
     return () => {
-      modelMounted = false;
-      model = null;
+      // modelMounted = false;
+      // model = null;
       if (camTimeout) clearInterval(camTimeout);
       CameraPreview.stop().then(() => {
         setBg(true);
@@ -136,15 +136,15 @@ function CameraView({ output }: any) {
                 width: greenSize + "px",
                 height: Math.round(greenSize * 0.5625) + "px",
                 border: "2px solid #00FF00",
-                background: detectObj.length > 0 ? "rgba(0,255,0,0.1)" : "transparent",
+                // background: detectObj.length > 0 ? "rgba(0,255,0,0.1)" : "transparent",
               }}
             ></div>
             <div style={{ color: "#00FF00", textAlign: "center" }}>โปรดถ่ายภาพรถให้อยู่ในกรอบ</div>
           </div>
 
-          <div style={{ position: "fixed", bottom: 0, left: 0, opacity: 0 }}>
+          {/* <div style={{ position: "fixed", bottom: 0, left: 0, opacity: 0 }}>
             <img src={tempImg} style={{ width: "100px", height: "100px" }} ref={imageRef}></img>
-          </div>
+          </div> */}
 
           {/* {detectObj.map((obj: any) => {
             const [x, y, width, height] = obj.bbox;

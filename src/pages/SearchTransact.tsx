@@ -1,17 +1,16 @@
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonMenu, IonButtons, IonButton, useIonLoading, IonBackButton, IonText, IonModal, IonIcon, IonRow, IonCol, IonFooter, useIonToast } from "@ionic/react";
-
-import { useEffect, useState, useRef } from "react";
-import { getTransactBySearch } from "../apis/alldata";
-import _ from "lodash";
-
-import FormSearchFound from "../components/FormSearchFound";
-import { dateFormatSpace } from "../utils/format";
-import { Card } from "primereact/card";
-import PopupDetailPlate from "../components/PopupDetailPlate";
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonButtons, IonButton, useIonLoading, IonBackButton, IonText, IonModal, IonIcon, IonRow, IonCol, IonFooter, useIonToast } from "@ionic/react";
 import { arrowBack } from "ionicons/icons";
-import { getSiteFromIP } from "../apis/masterdata";
+import _ from "lodash";
+import { Card } from "primereact/card";
+import { useEffect, useState, useRef } from "react";
 
-var paramsInput: any = {};
+import { getTransactBySearch } from "../apis/alldata";
+import { getSiteFromIP } from "../apis/masterdata";
+import FormSearchFound from "../components/FormSearchFound";
+import PopupDetailPlate from "../components/PopupDetailPlate";
+import { dateFormatSpace } from "../utils/format";
+
+let paramsInput: any = {};
 
 const SearchTransactPage: React.FC = () => {
   const [blacklistData, setBlacklistData] = useState<any>([]);

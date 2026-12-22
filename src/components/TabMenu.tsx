@@ -1,8 +1,9 @@
 import { IonIcon, IonLabel, IonTabBar, IonTabButton, useIonRouter } from "@ionic/react";
-import { albums, ellipsisHorizontalCircle, fileTrayFull, home, camera, menu } from "ionicons/icons";
+import { albums, fileTrayFull, home, menu } from "ionicons/icons";
+
 import { getAllowBlacklist } from "../apis/config";
 
-function TabMenu() {
+function TabMenu(): any {
   const router = useIonRouter();
   function goLink(path: string) {
     router.push(path, "root", "replace");

@@ -1,19 +1,20 @@
 import axios from "axios";
+
 import { getServer } from "./server";
 
 const port = import.meta.env.VITE_API_PORT;
 const header = { "Content-Type": "application/x-www-form-urlencoded" };
-export const getAlert = () => {
+export const getAlert = (): Promise<any> => {
   const api = axios.create({ baseURL: getServer() + ":" + port, headers: header });
   return api.get("/alerts");
 };
 
-export const getTransactBySide = (side: any) => {
+export const getTransactBySide = (side: any): Promise<any> => {
   const api = axios.create({ baseURL: getServer() + ":" + port, headers: header });
   return api.get(`/transacsSite/${side}`);
 };
 
-export const getBlacklistBySearch = (formData: any) => {
+export const getBlacklistBySearch = (formData: any): Promise<any> => {
   const api = axios.create({ baseURL: getServer() + ":" + port, headers: header });
   return api.post("/fullBlacklist", {
     blacklist_type: formData.blacklistType,
@@ -30,7 +31,7 @@ export const getBlacklistBySearch = (formData: any) => {
   });
 };
 
-export const saveBlacklist = (formData: any) => {
+export const saveBlacklist = (formData: any): Promise<any> => {
   const api = axios.create({ baseURL: getServer() + ":" + port, headers: header });
   return api.post("/saveBlacklist", {
     id: "",
@@ -49,12 +50,12 @@ export const saveBlacklist = (formData: any) => {
   });
 };
 
-export const getBlacklistDetail = (id: any) => {
+export const getBlacklistDetail = (id: any): Promise<any> => {
   const api = axios.create({ baseURL: getServer() + ":" + port, headers: header });
   return api.get("/blacklist/" + id, {});
 };
 
-export const getTransactBySearch = (formData: any) => {
+export const getTransactBySearch = (formData: any): Promise<any> => {
   const api = axios.create({ baseURL: getServer() + ":" + port, headers: header });
   return api.post("/transacs", {
     plate_num: formData.plateNo,
@@ -72,12 +73,12 @@ export const getTransactBySearch = (formData: any) => {
   });
 };
 
-export const getTransactDetail = (id: any) => {
+export const getTransactDetail = (id: any): Promise<any> => {
   const api = axios.create({ baseURL: getServer() + ":" + port, headers: header });
   return api.get("/transacs/" + id, {});
 };
 
-export const getAlertBySearch = (formData: any) => {
+export const getAlertBySearch = (formData: any): Promise<any> => {
   const api = axios.create({ baseURL: getServer() + ":" + port, headers: header });
   return api.post("/alerts", {
     plate_num: formData.plateNo,
@@ -96,17 +97,17 @@ export const getAlertBySearch = (formData: any) => {
   });
 };
 
-export const getAlertDetail = (id: any) => {
+export const getAlertDetail = (id: any): Promise<any> => {
   const api = axios.create({ baseURL: getServer() + ":" + port, headers: header });
   return api.get("/alerts/" + id, {});
 };
 
-export const getCctvImage = (ip: any) => {
+export const getCctvImage = (ip: any): Promise<any> => {
   const api = axios.create({ baseURL: getServer() + ":" + port, headers: header });
   return api.get("/cctvimage/" + ip, {});
 };
 
-export const getYamlConfig = () => {
+export const getYamlConfig = (): Promise<any> => {
   const api = axios.create({ baseURL: getServer() + ":" + port, headers: header });
   return api.get("/yamlconfig", {});
 };

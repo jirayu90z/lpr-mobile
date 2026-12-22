@@ -22,19 +22,17 @@ import {
   IonSpinner,
   useIonRouter,
 } from "@ionic/react";
-
 import { arrowBack, calendarClear } from "ionicons/icons";
-
-import MenuContainer from "../components/MenuContainer";
-
 import { useEffect, useState } from "react";
-import SelectDateTime from "../components/SelectDateTime";
-import FormDemo from "../components/FormDemo";
-import StatusAlert from "../components/StatusAlert";
-import { getAlert } from "../apis/alldata";
-import { dateFormat } from "../utils/format";
-import PopupLastAlert from "../components/PopupLastAlert";
 import { useParams } from "react-router-dom";
+
+import { getAlert } from "../apis/alldata";
+import FormDemo from "../components/FormDemo";
+import MenuContainer from "../components/MenuContainer";
+import PopupLastAlert from "../components/PopupLastAlert";
+import SelectDateTime from "../components/SelectDateTime";
+import StatusAlert from "../components/StatusAlert";
+import { dateFormat } from "../utils/format";
 
 const NotificationDetailPage: React.FC = () => {
   const [notiData, setNotiData] = useState([]);
@@ -42,7 +40,7 @@ const NotificationDetailPage: React.FC = () => {
 
   const router = useIonRouter();
 
-  let { id }: any = useParams();
+  const { id }: any = useParams();
 
   useEffect(() => {
     console.log(id);

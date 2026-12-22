@@ -1,7 +1,8 @@
-import React from "react";
+
 import ReactPlayer from "react-player";
 import "../css/ReactPlayer.css";
-function ViewVideo({ url }: any) {
+
+function ViewVideo({ url }: any): any {
 
   url = url || '';
   return (

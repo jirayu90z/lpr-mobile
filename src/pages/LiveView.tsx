@@ -13,14 +13,14 @@ import {
   IonSegmentButton,
   IonLabel,
 } from "@ionic/react";
+import { tv, desktop, settings, albums } from "ionicons/icons";
+import { useEffect, useState } from "react";
+
+import CameraContainer from "../components/CameraContainer";
+import CameraList from "../components/CameraList";
 // import ExploreContainer from "../components/DashboardContainer";
 import MenuContainer from "../components/MenuContainer";
-import CameraContainer from "../components/CameraContainer";
-
-import { useEffect, useState } from "react";
 import StatusAlert from "../components/StatusAlert";
-import { tv, desktop, settings, albums } from "ionicons/icons";
-import CameraList from "../components/CameraList";
 
 const LiveViewPage: React.FC = () => {
 

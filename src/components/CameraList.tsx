@@ -1,10 +1,10 @@
-import { IonBadge, IonButton, IonItem, IonList, IonSearchbar } from "@ionic/react";
+import { IonBadge, IonItem, IonList, IonIcon } from "@ionic/react";
 import "../css/ExploreContainer.css";
-import { useState, useEffect } from "react";
-import ViewVideo from "./ViewVideo";
-import { getCameras, urlCamera } from "../apis/camera";
-import { IonIcon } from "@ionic/react";
 import { videocam } from "ionicons/icons";
+import { useState, useEffect } from "react";
+
+import { getCameras } from "../apis/camera";
+
 
 interface ContainerProps {}
 
@@ -12,8 +12,8 @@ const CameraList: React.FC<ContainerProps> = () => {
   // const data = ["กล้อง Gate 1", "กล้อง Gate 2", "กล้อง Gate 3"];
   const [results, setResults] = useState([]);
   const [currentId, setCurrentId] = useState("");
-  const [video, setVideo] = useState(true);
-  const [cameraUrl, setCameraUrl] = useState("");
+  // const [video, setVideo] = useState(true);
+  // const [cameraUrl, setCameraUrl] = useState("");
 
   useEffect(() => {
     const runCamera = () => {
@@ -30,7 +30,6 @@ const CameraList: React.FC<ContainerProps> = () => {
             }));
             setResults(arr);
             console.log(arr);
-          } else {
           }
         })
         .catch((err) => {
@@ -57,12 +56,12 @@ const CameraList: React.FC<ContainerProps> = () => {
   // };
 
   function navigateCamera(mid: string) {
-    setVideo(false);
+    // setVideo(false);
     setCurrentId(mid);
     setTimeout(() => {
       // setCameraUrl(urlCamera(mid));
-      setCameraUrl(`https://poc-server.kepha-it.xyz:25000/video-test-lpr/1.mp4`);
-      setVideo(true);
+      // setCameraUrl(`https://poc-server.kepha-it.xyz:25000/video-test-lpr/1.mp4`);
+      // setVideo(true);
     }, 200);
   }
 

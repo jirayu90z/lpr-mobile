@@ -1,6 +1,6 @@
 import React from "react";
 
-function CameraGuide() {
+function CameraGuide(): any {
   return (
     <div>
       <h5>วิธีการอ่านป้ายทะเบียนจากกล้อง</h5>

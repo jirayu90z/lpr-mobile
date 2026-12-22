@@ -1,10 +1,11 @@
-import { IonButton, IonItem, IonList, IonSearchbar } from "@ionic/react";
+import {  IonItem, IonList, IonIcon } from "@ionic/react";
 import "../css/ExploreContainer.css";
-import { useState, useEffect } from "react";
-import ViewVideo from "./ViewVideo";
-import { getCameras, urlCamera } from "../apis/camera";
-import { IonIcon } from "@ionic/react";
 import { videocam } from "ionicons/icons";
+import { useState, useEffect } from "react";
+
+import { getCameras } from "../apis/camera";
+
+import ViewVideo from "./ViewVideo";
 
 interface ContainerProps {}
 
@@ -27,7 +28,6 @@ const CameraContainer: React.FC<ContainerProps> = () => {
           }));
           setResults(arr);
           navigateCamera(arr[0].id);
-        } else {
         }
       })
       .catch((err) => {
@@ -58,7 +58,7 @@ const CameraContainer: React.FC<ContainerProps> = () => {
   return (
     <div>
       {/* <IonSearchbar debounce={500} onIonInput={(ev) => handleInput(ev)} placeholder="ค้นหากล้อง"></IonSearchbar>*/}
-      {<ViewVideo url={cameraUrl} />}
+      {video && <ViewVideo url={cameraUrl} />}
       <IonList style={{display: "none"}}>
         {results.map((result: any, i) => (
           <IonItem button={true} key={i} onClick={() => navigateCamera(result.id)} color={result.id === currentId ? "primary" : ""}>

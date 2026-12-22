@@ -1,8 +1,9 @@
 import { IonCol, IonGrid, IonRow, IonText, useIonRouter } from "@ionic/react";
 import React from "react";
+
 import ListData from "./ListData";
 
-function LostAndFound() {
+function LostAndFound():any {
   const router = useIonRouter();
   return (
     <div style={{padding: "0.5em", background: "#E0EDF5"}}>

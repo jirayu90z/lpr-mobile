@@ -1,9 +1,10 @@
 import axios from "axios";
 import _ from "lodash";
-import { getServer } from "./server";
-import { getConfigJson } from "./config";
 
-export const getRouting = (geo1: any, geo2: any) => {
+import { getConfigJson } from "./config";
+import { getServer } from "./server";
+
+export const getRouting = (geo1: any, geo2: any): Promise<any> => {
   geo1 = _.split(geo1, ",");
   const lng1 = geo1[0];
   const lat1 = geo1[1];
@@ -16,7 +17,7 @@ export const getRouting = (geo1: any, geo2: any) => {
 };
 
 
-export const getMapConfig = () => {
+export const getMapConfig = (): any => {
   let json = getConfigJson() //JSON.parse(window.localStorage.getItem("config") || "[]");
   json = json.filter((v: any) => v.name === "map");
   return json.length > 0 ? json[0].value : null;

@@ -1,6 +1,6 @@
-function convertPlateStyle(platecolor: string) {
-  var color = "#fff";
-  var text = "#000";
+function convertPlateStyle(platecolor: string): { color: string; text: string } {
+  let color = "#fff";
+  let text = "#000";
   switch (platecolor) {
     case "ป้ายพื้นสีขาว":
       color = "#fff";
@@ -36,7 +36,7 @@ function convertPlateStyle(platecolor: string) {
   return { color, text };
 }
 
-function PlateResult({ plate, province, color }: any) {
+function PlateResult({ plate, province, color }: any):any {
   if (plate === "ไม่ทราบป้ายทะเบียนรถ") {
     return plate;
   } else {

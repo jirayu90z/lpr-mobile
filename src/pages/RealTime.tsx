@@ -14,16 +14,16 @@ import {
   IonButton,
   IonModal,
 } from "@ionic/react";
-
-import MenuContainer from "../components/MenuContainer";
-import { MultiSelect } from "primereact/multiselect";
-import { getSites } from "../apis/masterdata";
-import { useEffect, useState } from "react";
-import SelectDateTime from "../components/SelectDateTime";
-import { getAlert, getTransactBySide } from "../apis/alldata";
-import { dateFormat } from "../utils/format";
 import _ from "lodash";
+import { MultiSelect } from "primereact/multiselect";
+import { useEffect, useState } from "react";
+
+import { getAlert, getTransactBySide } from "../apis/alldata";
+import { getSites } from "../apis/masterdata";
+import MenuContainer from "../components/MenuContainer";
+import SelectDateTime from "../components/SelectDateTime";
 import StatusAlert from "../components/StatusAlert";
+import { dateFormat } from "../utils/format";
 
 const RealTimePage: React.FC = () => {
   const [tab, setTab] = useState(1);

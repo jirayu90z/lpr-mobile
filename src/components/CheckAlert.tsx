@@ -1,22 +1,18 @@
 import { IonIcon } from "@ionic/react";
-import { ellipseSharp } from "ionicons/icons";
-import { getLastAlertId, getLastAlertDetailById } from "../apis/checkbacklist";
-import { useEffect, useState } from "react";
-import _ from "lodash";
 import { notificationsSharp } from "ionicons/icons";
+import _ from "lodash";
+import { useEffect, useState } from "react";
 
 
-
-
-function CheckAlert({ onLastAlertId }: any) {
-  const [isAlert, setIsAlert] = useState<boolean>(false);
+function CheckAlert({ onLastAlertId }: { onLastAlertId: (id: number) => void }): any {
+  const [isAlert] = useState<boolean>(false);
 
 
 
   useEffect(() => {
   
 
-
+    console.log(onLastAlertId);
 
     return () => {
     

@@ -1,6 +1,6 @@
 import React from 'react'
 
-function Banner() {
+function Banner():any {
   return (
     <img src="./img/banner1.png" />
   )

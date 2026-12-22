@@ -1,19 +1,18 @@
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonMenu, IonButtons, IonButton, useIonLoading, IonBackButton, IonModal, IonText, IonIcon, IonRow, IonCol, IonFooter, useIonToast } from "@ionic/react";
-
-import MenuContainer from "../components/MenuContainer";
-import { useEffect, useRef, useState } from "react";
-import { getAlertBySearch } from "../apis/alldata";
-import _ from "lodash";
-
-import FormSearchFound from "../components/FormSearchFound";
-import { Card } from "primereact/card";
-import { dateFormat, dateFormatSpace } from "../utils/format";
-import PopupLastAlert from "../components/PopupLastAlert";
-import { getAlertType } from "../apis/checkbacklist";
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonButtons, IonButton, useIonLoading, IonBackButton, IonModal, IonText, IonIcon, IonRow, IonCol, IonFooter, useIonToast } from "@ionic/react";
 import { arrowBack } from "ionicons/icons";
-import { getSiteFromIP } from "../apis/masterdata";
+import _ from "lodash";
+import { Card } from "primereact/card";
+import { useEffect, useRef, useState } from "react";
 
-var paramsInput: any = {};
+import { getAlertBySearch } from "../apis/alldata";
+import { getAlertType } from "../apis/checkbacklist";
+import { getSiteFromIP } from "../apis/masterdata";
+import FormSearchFound from "../components/FormSearchFound";
+//import MenuContainer from "../components/MenuContainer";
+import PopupLastAlert from "../components/PopupLastAlert";
+import { dateFormatSpace } from "../utils/format";
+
+let paramsInput: any = {};
 
 const SearchAlertPage: React.FC = () => {
   const [blacklistData, setBlacklistData] = useState<any>([]);

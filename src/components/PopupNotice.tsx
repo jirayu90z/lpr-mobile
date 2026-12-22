@@ -1,7 +1,7 @@
 import { IonText } from "@ionic/react";
-import React from "react";
 
-function PopupNotice({ closeNotice, data }: any) {
+
+function PopupNotice({ closeNotice, data }: any): any {
   console.log(data)
   return (
     <div id="popupNotice" className="overlay show">

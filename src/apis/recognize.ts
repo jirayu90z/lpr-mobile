@@ -1,9 +1,10 @@
 import axios from "axios";
+import ExifReader from "exifreader";
+import piexif from "piexifjs";
+
+import { getUserId, getAuthToken } from "./auth";
 import { getKeycloakToken } from "./keycloak";
 import { getPortEngine, getServerEngine, getApiKeyEngine } from "./server";
-import ExifReader from "exifreader";
-import { getUserId, getAuthToken } from "./auth";
-import piexif from "piexifjs";
 
 const authToken = "d012e71b40dc4c47bfc65fd5768f0b49";
 
@@ -20,7 +21,7 @@ function formDataToJson(formData: any) {
   return JSON.stringify(jsonObject);
 }
 
-export const predictPlate = async (imgBase64String: any, lat: any, lon: any) => {
+export const predictPlate = async (imgBase64String: any, lat: any, lon: any): Promise<any> => {
   const blob = await (await fetch(imgBase64String)).blob();
   const timestamp = new Date().getTime().toString();
   const filename = "image_" + timestamp + ".jpg";
@@ -69,7 +70,7 @@ export const predictPlate = async (imgBase64String: any, lat: any, lon: any) => 
 //   return api.postForm("/upload/", formData);
 // };
 
-export const submitPlate = (data: any) => {
+export const submitPlate = (data: any): Promise<any> => {
   const formData = new FormData();
   // formData.append("img_file", data.imgPath);
   formData.append("plate_number", data.plateNo);
@@ -90,7 +91,7 @@ export const submitPlate = (data: any) => {
   return api.postForm(`/addES`, formData);
 };
 
-export const getGeoPhoto = async (imgBase64String: any) => {
+export const getGeoPhoto = async (imgBase64String: any): Promise<any> => {
   const buffer = await (await fetch(imgBase64String)).arrayBuffer();
   const exif = await ExifReader.load(buffer, { expanded: true, async: true, includeUnknown: true });
   console.log("exif: ", JSON.stringify(exif.gps));
@@ -101,7 +102,7 @@ export const getGeoPhoto = async (imgBase64String: any) => {
   };
 };
 
-export const addExifLocation = async (imageDataUrl: string, latitude: any, longitude: any) => {
+export const addExifLocation = async (imageDataUrl: string, latitude: any, longitude: any): Promise<string> => {
   // const buffer = await (await fetch(imageUrl)).arrayBuffer();
   latitude = parseFloat(latitude);
   longitude = parseFloat(longitude);

@@ -1,6 +1,6 @@
 import React from "react";
 
-function AnouncementBar({count}: any) {
+function AnouncementBar({count}: any) :any{
   return (
     <div style={{ padding: "5px", color: "white", position: "relative" }} className="anouncement-bar">
       <img src="./img/note.png" style={{ position: "absolute", width: "1.5em", top: "3px" }} />{" "}

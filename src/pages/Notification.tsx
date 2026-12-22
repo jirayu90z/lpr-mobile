@@ -1,17 +1,14 @@
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonMenu, IonButtons, IonMenuButton, IonItem, IonSelect, IonSelectOption, IonInput, IonButton, IonModal, IonBackButton, IonCard, IonThumbnail, IonLabel, IonText, IonIcon, IonSpinner } from "@ionic/react";
-
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonMenu, IonButtons, IonMenuButton, IonItem, IonSelect, IonSelectOption, IonInput, IonButton, IonModal, IonBackButton, IonCard, IonThumbnail, IonLabel, IonText, IonIcon, IonSpinner, useIonRouter } from "@ionic/react";
 import { warningSharp, timeSharp } from "ionicons/icons";
-
-import MenuContainer from "../components/MenuContainer";
-
 import { useEffect, useState } from "react";
-import SelectDateTime from "../components/SelectDateTime";
-import FormDemo from "../components/FormDemo";
-import StatusAlert from "../components/StatusAlert";
+
 import { getAlert } from "../apis/alldata";
-import { dateFormat } from "../utils/format";
-import { useIonRouter } from "@ionic/react";
 import { getAlertType, getAlertTypeColor } from "../apis/checkbacklist";
+import FormDemo from "../components/FormDemo";
+import MenuContainer from "../components/MenuContainer";
+import SelectDateTime from "../components/SelectDateTime";
+import StatusAlert from "../components/StatusAlert";
+import { dateFormat } from "../utils/format";
 
 const NotificationPage: React.FC = () => {
   const [notiData, setNotiData] = useState([]);
@@ -19,7 +16,10 @@ const NotificationPage: React.FC = () => {
 
   const router = useIonRouter();
 
-  function getApiAlert() {
+  
+
+  useEffect(() => {
+    function getApiAlert() {
     setLoading(true);
     getAlert()
       .then((res: any) => {
@@ -40,8 +40,6 @@ const NotificationPage: React.FC = () => {
         setLoading(false);
       });
   }
-
-  useEffect(() => {
     getApiAlert();
   }, []);
 

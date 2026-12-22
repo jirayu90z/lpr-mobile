@@ -16,25 +16,24 @@ import {
   IonRow,
   IonCol,
 } from "@ionic/react";
-
+import { library, playCircle, radio, search } from "ionicons/icons";
 import { useEffect, useState } from "react";
-import StatusAlert from "../components/StatusAlert";
+
+import { getLastAlertId } from "../apis/checkbacklist";
+import { getDashboard } from "../apis/dashboard";
 import AnouncementBar from "../components/AnouncementBar";
-import MainMenu from "../components/MainMenu";
 import Banner from "../components/Banner";
+import DashboardMini from "../components/DashboardMini";
+import IconHeader from "../components/IconHeader";
 import IncidentReport from "../components/IncidentReport";
 import LostAndFound from "../components/LostAndFound";
+import MainMenu from "../components/MainMenu";
 import NewsList from "../components/NewsList";
-import { library, playCircle, radio, search } from "ionicons/icons";
-import TabMenu from "../components/TabMenu";
-import DashboardMini from "../components/DashboardMini";
-import RealtimeVehicle from "../components/RealtimeVehicle";
-import RealtimeBlacklist from "../components/RealtimeBlacklist";
 import PopupNotice from "../components/PopupNotice";
-
-import { getDashboard } from "../apis/dashboard";
-import { getLastAlertId } from "../apis/checkbacklist";
-import IconHeader from "../components/IconHeader";
+import RealtimeBlacklist from "../components/RealtimeBlacklist";
+import RealtimeVehicle from "../components/RealtimeVehicle";
+import StatusAlert from "../components/StatusAlert";
+import TabMenu from "../components/TabMenu";
 
 const MainPage: React.FC = () => {
   const router = useIonRouter();
@@ -51,16 +50,6 @@ const MainPage: React.FC = () => {
       }
     });
   });
-
-  useEffect(() => {
-    summaryDashboard();
-
-    return () => {};
-  }, []);
-
-  function closeNotice() {
-    setNotice(false);
-  }
 
   function summaryDashboard() {
     const day = 0;
@@ -84,6 +73,18 @@ const MainPage: React.FC = () => {
       })
       .finally(() => {});
   }
+
+  useEffect(() => {
+    summaryDashboard();
+
+    return () => {};
+  }, []);
+
+  function closeNotice() {
+    setNotice(false);
+  }
+
+  
 
   return (
     <>

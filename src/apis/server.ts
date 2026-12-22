@@ -17,12 +17,12 @@ const protocol = "http://";
 //   return window.sessionStorage.getItem("servername") || "";
 // }
 
-function setServer(ipaddressServer: string) {
+function setServer(ipaddressServer: string): void {
   window.localStorage.setItem("serverdata", protocol + ipaddressServer);
   setSelectServer = protocol + ipaddressServer;
 }
 
-function setServerEngine(ipaddressEngine: string, portEngine: string, apiKey: string) {
+function setServerEngine(ipaddressEngine: string, portEngine: string, apiKey: string): void {
   window.localStorage.setItem("serverengine", protocol + ipaddressEngine);
   window.localStorage.setItem("portengine", portEngine);
   window.localStorage.setItem("apikeyengine", apiKey);
@@ -31,18 +31,18 @@ function setServerEngine(ipaddressEngine: string, portEngine: string, apiKey: st
   setEngineApiKey = apiKey;
 }
 
-function getServer() {
+function getServer(): string {
   return window.localStorage.getItem("serverdata") || setSelectServer;
 }
-function getServerEngine() {
+function getServerEngine(): string {
   return window.localStorage.getItem("serverengine") || setSelectLPREngine;
 }
 
-function getPortEngine() {
+function getPortEngine(): string {
   return window.localStorage.getItem("portengine") || setPortLPREngine;
 }
 
-function getApiKeyEngine() {
+function getApiKeyEngine(): string {
   return window.localStorage.getItem("apikeyengine") || setEngineApiKey;
 }
 

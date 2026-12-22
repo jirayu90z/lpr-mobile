@@ -1,12 +1,12 @@
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonMenu, IonButtons, IonMenuButton, IonItem, IonSelect, IonSelectOption, IonInput, IonButton, IonCol, IonRow, IonCard, IonCardContent, useIonLoading, IonBackButton, IonText, IonModal, IonIcon, IonFooter, useIonToast } from "@ionic/react";
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonButtons, IonButton, IonCol, IonRow, useIonLoading, IonBackButton, IonText, IonModal, IonIcon, IonFooter, useIonToast } from "@ionic/react";
 import { arrowBack } from "ionicons/icons";
-
-import { useEffect, useRef, useState } from "react";
-import { getBlacklistBySearch } from "../apis/alldata";
 import _ from "lodash";
-import FormSearchCar from "../components/FormSearchCar";
 import { Card } from "primereact/card";
+import { useEffect, useRef, useState } from "react";
+
+import { getBlacklistBySearch } from "../apis/alldata";
 import { getAlertType } from "../apis/checkbacklist";
+import FormSearchCar from "../components/FormSearchCar";
 import PopupBlacklist from "../components/PopupBacklist";
 import { dateFormat } from "../utils/format";
 

@@ -4,29 +4,22 @@ import {
   IonPage,
   IonTitle,
   IonToolbar,
-  IonMenu,
   IonButtons,
   IonButton,
-  IonModal,
   IonToast,
   IonRow,
   IonCol,
   IonBackButton,
-  IonFooter,
-  IonBackdrop,
-  IonLoading,
 } from "@ionic/react";
-
+import moment from "moment";
 // import { InputText } from "primereact/inputtext";
 import { Calendar } from "primereact/calendar";
 import { Card } from "primereact/card";
-
-import { useEffect, useState } from "react";
 import { MultiSelect } from "primereact/multiselect";
-import { getSites } from "../apis/masterdata";
-import moment from "moment";
-import { getReportTransaction, getReportTransactionGeneration, getReportTransactionProgress, processPdfExport } from "../apis/export";
+import { useEffect, useState } from "react";
 
+import { getReportTransaction, getReportTransactionGeneration, getReportTransactionProgress, processPdfExport } from "../apis/export";
+import { getSites } from "../apis/masterdata";
 // import { Root, CurrentPage, ZoomOut, ZoomIn, Viewport, Pages, Page, CanvasLayer, TextLayer, AnnotationLayer } from "@fileforge/pdfreader";
 // import "pdfjs-dist/web/pdf_viewer.css";
 import { getServer } from "../apis/server";
@@ -35,8 +28,42 @@ const Reader = ({ fileURL }: { fileURL: string }) => {
   return null;
 };
 
-var sizeReportTransaction: any = null;
-var processReportId = "";
+let sizeReportTransaction: any = null;
+let processReportId = "";
+
+const ButtonReport: React.FC<any> = ({ type, calcDateReport, exportReport, disableButton }: any) => (
+    <>
+      <IonRow style={{ marginTop: "1em" }}>
+        <IonCol size="3">
+          <IonButton color="light" expand="block" size="small" onClick={() => calcDateReport(type, 1)}>
+            1 วัน
+          </IonButton>
+        </IonCol>
+        <IonCol size="3">
+          <IonButton color="light" expand="block" size="small" onClick={() => calcDateReport(type, 3)}>
+            3 วัน
+          </IonButton>
+        </IonCol>
+        <IonCol size="3">
+          <IonButton color="light" expand="block" size="small" onClick={() => calcDateReport(type, 7)}>
+            7 วัน
+          </IonButton>
+        </IonCol>
+        <IonCol size="3">
+          <IonButton color="light" expand="block" size="small" onClick={() => calcDateReport(type, 30)}>
+            30 วัน
+          </IonButton>
+        </IonCol>
+      </IonRow>
+      <IonRow>
+        <IonCol size="12">
+          <IonButton color="danger" expand="block" onClick={() => exportReport(type)} disabled={disableButton}>
+            ส่งออก PDF
+          </IonButton>
+        </IonCol>
+      </IonRow>
+    </>
+  );
 
 const ReportPage: React.FC = () => {
   const [selectedCities, setSelectedCities] = useState([]);
@@ -60,10 +87,10 @@ const ReportPage: React.FC = () => {
 
   const [pdfUrl, setPdfUrl] = useState("");
 
-  const [progressReport, setProgressReport] = useState({
-    percent: 0,
-    time: "00:00:00",
-  });
+  // const [progressReport, setProgressReport] = useState({
+  //   percent: 0,
+  //   time: "00:00:00",
+  // });
 
   const [disableButton, setDisableButton] = useState(false);
 
@@ -142,8 +169,12 @@ const ReportPage: React.FC = () => {
           }, 500);
         }
       }
-    } catch (error) {}
+    } catch {
+      console.log("Error progressReportTranaction");
+    }
   }
+
+  
 
   const exportReport = (type: string) => {
     switch (type) {
@@ -180,7 +211,7 @@ const ReportPage: React.FC = () => {
               .catch((e) => {
                 throw new Error(e);
               });
-          } catch (error) {
+          } catch {
             setIsToastReport(false);
             setDisableButton(false);
           }
@@ -226,39 +257,9 @@ const ReportPage: React.FC = () => {
     }
   };
 
-  const ButtonReport = ({ type }: any) => (
-    <>
-      <IonRow style={{ marginTop: "1em" }}>
-        <IonCol size="3">
-          <IonButton color="light" expand="block" size="small" onClick={() => calcDateReport(type, 1)}>
-            1 วัน
-          </IonButton>
-        </IonCol>
-        <IonCol size="3">
-          <IonButton color="light" expand="block" size="small" onClick={() => calcDateReport(type, 3)}>
-            3 วัน
-          </IonButton>
-        </IonCol>
-        <IonCol size="3">
-          <IonButton color="light" expand="block" size="small" onClick={() => calcDateReport(type, 7)}>
-            7 วัน
-          </IonButton>
-        </IonCol>
-        <IonCol size="3">
-          <IonButton color="light" expand="block" size="small" onClick={() => calcDateReport(type, 30)}>
-            30 วัน
-          </IonButton>
-        </IonCol>
-      </IonRow>
-      <IonRow>
-        <IonCol size="12">
-          <IonButton color="danger" expand="block" onClick={() => exportReport(type)} disabled={disableButton}>
-            ส่งออก PDF
-          </IonButton>
-        </IonCol>
-      </IonRow>
-    </>
-  );
+
+  
+  
 
   return (
     <>
@@ -305,7 +306,7 @@ const ReportPage: React.FC = () => {
             />
             <h6>จนถึง</h6>
             <Calendar value={date1End} onChange={(e: any) => setDate1End(e.value)} style={{ width: "100%" }} showTime hourFormat="24" dateFormat="dd/mm/yy" />
-            <ButtonReport type="1" />
+            <ButtonReport type="1" calcDateReport={calcDateReport} exportReport={exportReport} disableButton={disableButton} />
           </Card>
 
           <Card style={{ margin: ".75em" }}>
@@ -322,7 +323,7 @@ const ReportPage: React.FC = () => {
             />
             <h6>จนถึง</h6>
             <Calendar value={date2End} onChange={(e: any) => setDate2End(e.value)} style={{ width: "100%" }} showTime hourFormat="24" dateFormat="dd/mm/yy" />
-            <ButtonReport type="2" />
+            <ButtonReport type="2" calcDateReport={calcDateReport} exportReport={exportReport} disableButton={disableButton} />
           </Card>
 
           <Card style={{ margin: ".75em" }}>
@@ -339,7 +340,7 @@ const ReportPage: React.FC = () => {
             />
             <h6>จนถึง</h6>
             <Calendar value={date3End} onChange={(e: any) => setDate3End(e.value)} style={{ width: "100%" }} showTime hourFormat="24" dateFormat="dd/mm/yy" />
-            <ButtonReport type="3" />
+            <ButtonReport type="3" calcDateReport={calcDateReport} exportReport={exportReport} disableButton={disableButton} />
           </Card>
           {pdfUrl && (
             <div style={{ width: "100vw", height: "100vh", background: "white", overflow: "auto" }}>

@@ -1,8 +1,9 @@
 import { IonCol, IonGrid, IonRow, IonText } from "@ionic/react";
 import React from "react";
+
 import ListData from "./ListData";
 
-function IncidentReport() {
+function IncidentReport():any {
   return (
     <div style={{padding: "0.5em"}}>
       <IonGrid>

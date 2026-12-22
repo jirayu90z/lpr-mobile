@@ -1,25 +1,24 @@
-import { IonContent, IonPage, IonTitle, IonInput, IonButton, IonCard, IonCardContent, useIonLoading, IonText, IonIcon } from "@ionic/react";
-import { Message } from "primereact/message";
-
-import "../css/ExploreContainer.css";
-
-import { useEffect, useState } from "react";
+import { App } from "@capacitor/app";
+import { IonContent, IonPage, IonTitle, IonInput, IonButton, IonCard, IonCardContent, useIonLoading, IonText, IonIcon, useIonRouter, isPlatform } from "@ionic/react";
+import { key, person, globe } from "ionicons/icons";
 import _ from "lodash";
-import { useIonRouter, isPlatform } from "@ionic/react";
-import { useForm, SubmitHandler } from "react-hook-form";
+import { Checkbox } from "primereact/checkbox";
+import { Message } from "primereact/message";
+import { useEffect, useState } from "react";
+import type { SubmitHandler } from "react-hook-form";
+import { useForm } from "react-hook-form";
+
 import { getUserAccount, loginAuth, removeUserAccount, saveStorage, saveUserAccount } from "../apis/auth";
+import { saveConfigJson, setAllowBlacklist, setIsMockupData, setPermissions } from "../apis/config";
+import { getConfig } from "../apis/masterdata";
 import { registerNotifications, startNotification, unSubsctibeFcm } from "../apis/notification";
 // import { keycloakLogin, saveKeycloakStorage } from "../apis/keycloak";
-
-import { key, person, globe } from "ionicons/icons";
-import { getConfig } from "../apis/masterdata";
+import { allowGeolocation, allowNotification } from "../apis/permissions";
 import { getServer, getServerEngine, protocol, setServer } from "../apis/server";
 
 // import { NavigationBar } from "@capgo/capacitor-navigation-bar";
-import { App } from "@capacitor/app";
-import { allowGeolocation, allowNotification } from "../apis/permissions";
-import { Checkbox } from "primereact/checkbox";
-import { saveConfigJson, setAllowBlacklist, setIsMockupData, setPermissions } from "../apis/config";
+
+import "../css/ExploreContainer.css";
 
 type InputsLogin = {
   username: string;
@@ -31,7 +30,7 @@ type InputsLogin = {
 const LoginPage: React.FC = () => {
   const [message, setMessage] = useState("");
   const [presentLoading, dismissLoading] = useIonLoading();
-  const [remember, setRemember] = useState(false);
+  const [remember, setRemember] = useState(getUserAccount() !== "" ? true : false);
   const router = useIonRouter();
 
   const {
@@ -49,7 +48,7 @@ const LoginPage: React.FC = () => {
   useEffect(() => {
     // console.log(getValues());
     allowNotification();
-    setMessage("");
+    //setMessage("");
   }, [isValid]);
 
   useEffect(() => {
@@ -66,7 +65,6 @@ const LoginPage: React.FC = () => {
 
     if (getUserAccount() !== "") {
       setValue("username", getUserAccount());
-      setRemember(true);
     }
 
     if (window.localStorage.getItem("noti_topic")) {

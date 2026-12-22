@@ -1,15 +1,16 @@
 import axios from "axios";
+
 import { getServer } from "./server";
 
 const port = import.meta.env.VITE_API_PORT;
 const header = { "Content-Type": "application/x-www-form-urlencoded" };
 
-export function processPdfExport (type: string , data:any){
+export function processPdfExport (type: string , data:any): Promise<string> {
   return new Promise<string>((resolve, reject) => {});
 }
 
 
-export const getReportTransaction = (formData: any) => {
+export const getReportTransaction = (formData: any): Promise<any> => {
   const api = axios.create({ baseURL: getServer() + ":" + port, headers: header });
   return api.post("/reportTransaction", {
     from_date: formData.dateFrom,
@@ -19,7 +20,7 @@ export const getReportTransaction = (formData: any) => {
   });
 };
 
-export const getReportTransactionGeneration = (formData: any) => {
+export const getReportTransactionGeneration = (formData: any): Promise<any> => {
   const api = axios.create({ baseURL: getServer() + ":" + port});
   return api.post("/generatePdf", {
     jsonFilePath: formData.file,
@@ -32,7 +33,7 @@ export const getReportTransactionGeneration = (formData: any) => {
   });
 };
 
-export const getReportTransactionProgress = (file: string) => {
+export const getReportTransactionProgress = (file: string): Promise<any> => {
   const api = axios.create({ baseURL: getServer() + ":" + port});
   return api.get("/checkProgressExport?progressFilePath="+file);
 };

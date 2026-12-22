@@ -1,19 +1,20 @@
-import { InputText } from "primereact/inputtext";
-import { Dropdown } from "primereact/dropdown";
-import { Checkbox } from "primereact/checkbox";
-import { provinceOpts, typePlateOpts, typeCarOpts, brandCarOpts, colorCarOpts } from "../utils/masterData";
-import { IonButton, IonCard, IonCardContent } from "@ionic/react";
-import { useForm, Controller } from "react-hook-form";
-import { Card } from "primereact/card";
-import { useEffect, useState } from "react";
-import { getSites } from "../apis/masterdata";
-import { MultiSelect } from "primereact/multiselect";
-import { Calendar } from "primereact/calendar";
-import moment from "moment";
+import { IonButton } from "@ionic/react";
 import _ from "lodash";
-import { getAlertConfig } from "../apis/checkbacklist";
+import moment from "moment";
+import { Calendar } from "primereact/calendar";
+import { Card } from "primereact/card";
+import { Checkbox } from "primereact/checkbox";
+import { Dropdown } from "primereact/dropdown";
+import { InputText } from "primereact/inputtext";
+import { MultiSelect } from "primereact/multiselect";
+import { useEffect, useState } from "react";
+import { useForm, Controller } from "react-hook-form";
 
-function FormSearchFound({ onSubmitSearch, noCheckbox, showBlacklistType }: any) {
+import { getAlertConfig } from "../apis/checkbacklist";
+import { getSites } from "../apis/masterdata";
+import { provinceOpts, typePlateOpts, typeCarOpts, brandCarOpts, colorCarOpts } from "../utils/masterData";
+
+function FormSearchFound({ onSubmitSearch, noCheckbox, showBlacklistType }: any):any {
   const provinces = provinceOpts.map((p) => ({ label: p, value: p }));
   const brandCars = brandCarOpts.map((p) => ({ label: p, value: p }));
 
@@ -46,10 +47,10 @@ function FormSearchFound({ onSubmitSearch, noCheckbox, showBlacklistType }: any)
 
   const {
     control,
-    formState: { errors },
+    //formState: { errors },
     handleSubmit,
-    reset,
-    watch,
+    //reset,
+    //watch,
     getValues,
     setValue,
   } = useForm({ defaultValues });
@@ -115,7 +116,7 @@ function FormSearchFound({ onSubmitSearch, noCheckbox, showBlacklistType }: any)
             <Controller
               name="plateNo"
               control={control}
-              render={({ field, fieldState }) => (
+              render={({ field,  }) => (
                 <InputText id={field.name} {...field} autoFocus className="w-full p-inputtext-sm" style={{ color: "black" }} />
               )}
             />
@@ -125,7 +126,7 @@ function FormSearchFound({ onSubmitSearch, noCheckbox, showBlacklistType }: any)
             <Controller
               name="province"
               control={control}
-              render={({ field, fieldState }) => (
+              render={({ field,  }) => (
                 <Dropdown id={field.name} {...field} filter options={provinces} optionLabel="label" className="w-full p-inputtext-sm" />
               )}
             />
@@ -139,7 +140,7 @@ function FormSearchFound({ onSubmitSearch, noCheckbox, showBlacklistType }: any)
                 <Controller
                   name="matches"
                   control={control}
-                  render={({ field, fieldState }) => (
+                  render={({ field,  }) => (
                     <div className="flex flex-wrap justify-content-left gap-3">
                       <div className="flex align-items-center">
                         <Checkbox
@@ -202,7 +203,7 @@ function FormSearchFound({ onSubmitSearch, noCheckbox, showBlacklistType }: any)
                 <Controller
                   name="blacklistType"
                   control={control}
-                  render={({ field, fieldState }) => (
+                  render={({ field,  }) => (
                     <Dropdown id={field.name} {...field} autoFocus options={typeBlacklistOpts} optionLabel="label" className="w-full p-inputtext-sm" />
                   )}
                 />
@@ -217,7 +218,7 @@ function FormSearchFound({ onSubmitSearch, noCheckbox, showBlacklistType }: any)
             <Controller
               name="plateType"
               control={control}
-              render={({ field, fieldState }) => (
+              render={({ field,  }) => (
                 <Dropdown id={field.name} {...field} options={typePlateOpts} optionLabel="label" className="w-full p-inputtext-sm" />
               )}
             />
@@ -227,7 +228,7 @@ function FormSearchFound({ onSubmitSearch, noCheckbox, showBlacklistType }: any)
             <Controller
               name="carType"
               control={control}
-              render={({ field, fieldState }) => (
+              render={({ field,  }) => (
                 <Dropdown id={field.name} {...field} options={typeCarOpts} optionLabel="label" className="w-full p-inputtext-sm" />
               )}
             />
@@ -240,7 +241,7 @@ function FormSearchFound({ onSubmitSearch, noCheckbox, showBlacklistType }: any)
             <Controller
               name="carBrand"
               control={control}
-              render={({ field, fieldState }) => (
+              render={({ field,  }) => (
                 <Dropdown id={field.name} {...field} options={brandCars} optionLabel="label" className="w-full p-inputtext-sm" />
               )}
             />
@@ -250,7 +251,7 @@ function FormSearchFound({ onSubmitSearch, noCheckbox, showBlacklistType }: any)
             <Controller
               name="carColor"
               control={control}
-              render={({ field, fieldState }) => (
+              render={({ field,  }) => (
                 <Dropdown id={field.name} {...field} options={colorCarOpts} optionLabel="label" className="w-full p-inputtext-sm" />
               )}
             />

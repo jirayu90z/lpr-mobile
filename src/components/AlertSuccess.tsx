@@ -1,6 +1,6 @@
 import React from 'react'
 
-function AlertSuccess() {
+function AlertSuccess():any {
   return (
     <div>AlertSuccess</div>
   )

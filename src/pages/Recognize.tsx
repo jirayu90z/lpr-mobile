@@ -1,31 +1,30 @@
-import { useEffect, useRef, useState } from "react";
-import _ from "lodash";
 
+import { Geolocation } from "@capacitor/geolocation";
+import type { PickFilesResult } from "@capawesome/capacitor-file-picker";
+import { FilePicker } from "@capawesome/capacitor-file-picker";
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonButton, IonIcon, IonCol, IonGrid, IonRow, IonSpinner, IonText, useIonToast, isPlatform, IonBackButton, IonFooter, IonModal } from "@ionic/react";
-import { TransformWrapper, TransformComponent, ReactZoomPanPinchRef } from "react-zoom-pan-pinch";
-import { FloatLabel } from "primereact/floatlabel";
 import { folder, camera, checkmarkCircle, create, closeCircle, arrowBack } from "ionicons/icons";
-import PlateResult from "../components/PlateResult";
-import { InputText } from "primereact/inputtext";
+import _ from "lodash";
 import { Dropdown } from "primereact/dropdown";
-import { addExifLocation, getGeoPhoto, predictPlate, submitPlate } from "../apis/recognize";
+import { FloatLabel } from "primereact/floatlabel";
+import { InputText } from "primereact/inputtext";
+import { Message } from "primereact/message";
+import { useEffect, useRef, useState } from "react";
+import type { ReactZoomPanPinchRef } from "react-zoom-pan-pinch";
+import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
+
 import { getBlacklistBySearch, getBlacklistDetail } from "../apis/alldata";
 import { allowCamera, allowGeolocation } from "../apis/permissions";
-
-import { recogProvince } from "../utils/masterData";
-import { Geolocation } from "@capacitor/geolocation";
-import { FilePicker, PickFilesResult } from "@capawesome/capacitor-file-picker";
-
-import TabMenu from "../components/TabMenu";
-import CameraView from "../components/CameraView";
-import MapMini from "../components/MapMini";
-import { Message } from "primereact/message";
-
+import { addExifLocation, getGeoPhoto, predictPlate, submitPlate } from "../apis/recognize";
 import { translatecarbrand, translatecarcolor, translatecartype, translateplatenum, translateplatetype, translateprovince } from "../apis/translatedbvalue";
 import CameraGuide from "../components/CameraGuide";
-
+import CameraView from "../components/CameraView";
 import "../css/Recognize.css";
 import IconHeader from "../components/IconHeader";
+import MapMini from "../components/MapMini";
+import PlateResult from "../components/PlateResult";
+import TabMenu from "../components/TabMenu";
+import { recogProvince } from "../utils/masterData";
 
 let geoWatch: any = null;
 let geoLat: number = 0;
@@ -275,7 +274,9 @@ const RecognizePage: React.FC = () => {
         } else {
           try {
             imageUrl = await addExifLocation(imageUrl, geoLat, geoLon);
-          } catch { }
+          } catch {
+            console.warn("Cannot add Exif Location");
+          }
 
           getLat = geoLat ?? 0;
           getLong = geoLon ?? 0;
@@ -328,16 +329,16 @@ const RecognizePage: React.FC = () => {
   };
 
   async function onCapture(photo: any) {
-    var imageUrl = `data:image/jpeg;base64,${photo}`;
+    let imageUrl = `data:image/jpeg;base64,${photo}`;
 
     setImgPlate(imageUrl);
 
-    let getLat;
-    let getLong;
+   // let getLat = null;
+    //let getLong = null;
 
     imageUrl = await addExifLocation(imageUrl, geoLat, geoLon);
-    getLat = geoLat;
-    getLong = geoLon;
+    const getLat = geoLat;
+    const getLong = geoLon;
 
     setGpsInfo(`${getLat.toString()}, ${getLong.toString()}`);
     getApiPredictImage(imageUrl, getLat.toString(), getLong.toString());
@@ -573,7 +574,7 @@ const RecognizePage: React.FC = () => {
                 </div>
               )}
 
-              {false && (isResult || isEdit) && (
+              {/* {false && (isResult || isEdit) && (
                 <IonGrid style={{ display: isOpen ? "none" : "block" }}>
                   <IonRow>
                     <IonCol>
@@ -596,7 +597,7 @@ const RecognizePage: React.FC = () => {
                     )}
                   </IonRow>
                 </IonGrid>
-              )}
+              )} */}
             </div>
           </div>
         </IonContent>

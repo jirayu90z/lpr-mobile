@@ -1,16 +1,17 @@
-import { isPlatform } from "@ionic/react";
-import { Geolocation } from "@capacitor/geolocation";
 import { Camera } from "@capacitor/camera";
+import { Geolocation } from "@capacitor/geolocation";
 import { PushNotifications } from "@capacitor/push-notifications";
+import { isPlatform } from "@ionic/react";
 // import { BackgroundRunner } from "@capacitor/background-runner";
 
-export function allowGeolocation() {
+export function allowGeolocation(): void {
   if (isPlatform("capacitor")) {
     Geolocation.checkPermissions().then(async (res) => {
       console.log("Geolocation Allowed", res.location, res.coarseLocation);
       if (res.location !== "granted" || res.coarseLocation !== "granted") {
         const rq = await Geolocation.requestPermissions({ permissions: ["coarseLocation", "location"] });
         if (rq.coarseLocation === "granted" || rq.location === "granted") {
+          console.log("Geolocation allowed");
         } else {
           console.log("Geolocation not allowed");
         }
@@ -18,12 +19,12 @@ export function allowGeolocation() {
     });
   } else {
     if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition((pos) => {});
+      navigator.geolocation.getCurrentPosition(() => {});
     }
   }
 }
 
-export function allowNotification() {
+export function allowNotification(): void {
   if (isPlatform("capacitor")) {
     PushNotifications.checkPermissions().then((status) => {
       console.log("Notification Allowed", status.receive);
@@ -34,7 +35,7 @@ export function allowNotification() {
   }
 }
 
-export function allowCamera() {
+export function allowCamera(): Promise<any> {
   return new Promise((resolve, reject) => {
     if (isPlatform("capacitor")) {
       Camera.checkPermissions().then((status) => {

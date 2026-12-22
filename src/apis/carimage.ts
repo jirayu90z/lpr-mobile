@@ -1,7 +1,7 @@
 import { Canvas, FabricImage, IText } from "fabric";
 import _ from "lodash";
 
-var canvasBlacklist: Canvas = undefined as unknown as Canvas;
+let canvasBlacklist: Canvas = undefined as unknown as Canvas;
 
 type CarTypeStyle = {
   x: number;
@@ -96,6 +96,7 @@ export const generateCarImage = async (carType: string, plateNumber: string, pro
 
     return canvasBlacklist.toDataURL({ format: "jpeg", multiplier: 1, quality: 1 });
   } catch (error) {
+    console.error("Error generating car image:", error);
     throw error;
   }
 };

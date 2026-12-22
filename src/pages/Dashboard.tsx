@@ -1,9 +1,10 @@
 import { IonBackButton, IonButtons, IonContent, IonHeader, IonMenu, IonMenuButton, IonPage, IonTitle, IonToolbar } from '@ionic/react';
+
+import AnouncementBar from '../components/AnouncementBar';
 import ExploreContainer from '../components/DashboardContainer';
+import MainMenu from '../components/MainMenu';
 import MenuContainer from '../components/MenuContainer';
 import StatusAlert from '../components/StatusAlert';
-import AnouncementBar from '../components/AnouncementBar';
-import MainMenu from '../components/MainMenu';
 
 
 const Dashboard: React.FC = () => {

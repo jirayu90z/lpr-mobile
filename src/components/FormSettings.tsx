@@ -1,12 +1,12 @@
-import { InputText } from "primereact/inputtext";
-
-import { IonButton, IonCard, IonCardContent, useIonToast } from "@ionic/react";
-import { useForm, Controller } from "react-hook-form";
-import { Card } from "primereact/card";
+import { IonButton, useIonToast } from "@ionic/react";
 import _ from "lodash";
+import { Card } from "primereact/card";
+import { InputText } from "primereact/inputtext";
+import { useForm, Controller } from "react-hook-form";
+
 import { getApiKeyEngine, getPortEngine, getServerEngine, protocol, setServerEngine } from "../apis/server";
 
-function FormSetting({}: any) {
+function FormSetting():any {
   const defaultValues = {
     defaultEnginePort: getPortEngine(),
     defaultEngineIp: getServerEngine().replace(protocol, ""),
@@ -15,16 +15,16 @@ function FormSetting({}: any) {
 
   const {
     control,
-    formState: { errors, isValid },
+    formState: { errors },
     handleSubmit,
-    reset,
-    watch,
+    //reset,
+    //watch,
     register,
   } = useForm({ defaultValues, reValidateMode: "onBlur", mode: "all" });
 
   const [present] = useIonToast();
 
-  const regexIp = /^(\b25[0-5]|\b2[0-4][0-9]|\b[01]?[0-9][0-9]?)(\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)){3}$/;
+  //const regexIp = /^(\b25[0-5]|\b2[0-4][0-9]|\b[01]?[0-9][0-9]?)(\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)){3}$/;
 
   const presentToast = (message: string, type: string) => {
     present({
@@ -70,7 +70,7 @@ function FormSetting({}: any) {
             <Controller
               name="defaultEngineIp"
               control={control}
-              render={({ field, fieldState }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} placeholder="IP Address / Hostname" color={errors.defaultEngineIp ? "danger" : "primary"} {...register("defaultEngineIp", { required: true })} />}
+              render={({ field,  }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} placeholder="IP Address / Hostname" color={errors.defaultEngineIp ? "danger" : "primary"} {...register("defaultEngineIp", { required: true })} />}
             />
           </div>
         </div>
@@ -79,7 +79,7 @@ function FormSetting({}: any) {
             <p>Port :</p>
           </div>
           <div className="col-8">
-            <Controller name="defaultEnginePort" control={control} render={({ field, fieldState }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} type="number" required min={0} max={65535} />} />
+            <Controller name="defaultEnginePort" control={control} render={({ field,  }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} type="number" required min={0} max={65535} />} />
           </div>
         </div>
         <div className="grid" style={{display: "none"}}>
@@ -87,7 +87,7 @@ function FormSetting({}: any) {
             <p>API Key :</p>
           </div>
           <div className="col-8">
-            <Controller name="defaultEngineApiKey" control={control} render={({ field, fieldState }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} />} />
+            <Controller name="defaultEngineApiKey" control={control} render={({ field,  }) => <InputText id={field.name} {...field} className="w-full p-inputtext-sm" style={{ color: "black" }} />} />
           </div>
         </div>
 

@@ -1,10 +1,8 @@
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonMenu, IonButtons, IonMenuButton, IonBackButton } from "@ionic/react";
-
-
 import { useEffect, useState } from "react";
 
-import MapComponent from "../components/MapComp";
 import { getSites } from "../apis/masterdata";
+import MapComponent from "../components/MapComp";
 
 const LiveCctvPage: React.FC = () => {
   const [maekerMap, setMarkerMap]: any = useState([]);

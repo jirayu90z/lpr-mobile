@@ -1,16 +1,14 @@
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonMenu, IonButtons, IonMenuButton, IonFooter, IonTabBar, IonTabButton, IonIcon, IonLabel, IonCard, IonCardContent, IonText, IonButton, useIonRouter } from "@ionic/react";
-
-import MenuContainer from "../components/MenuContainer";
-
-import { useEffect } from "react";
-import StatusAlert from "../components/StatusAlert2";
-
 import { call, chevronForward, fileTray, library, pencil, person, phonePortrait, playCircle, radio, search, share } from "ionicons/icons";
-import TabMenu from "../components/TabMenu";
+import { useEffect } from "react";
+
 import { removeStorageAll } from "../apis/auth";
 import { stopNotification } from "../apis/notification";
 import FormSetting from "../components/FormSettings";
 import IconHeader from "../components/IconHeader";
+import MenuContainer from "../components/MenuContainer";
+import StatusAlert from "../components/StatusAlert2";
+import TabMenu from "../components/TabMenu";
 
 const MorePage: React.FC = () => {
   const router = useIonRouter();

@@ -1,8 +1,8 @@
-import React from "react";
-import PropTypes from "prop-types";
 import { IonCard, IonItem, IonLabel, IonText, IonThumbnail } from "@ionic/react";
+import PropTypes from "prop-types";
 
-function ListData(props: any) {
+
+function ListData(): any {
   return (
     <IonCard style={{ borderRadius: "1em" }}>
       <IonItem>
@@ -16,7 +16,7 @@ function ListData(props: any) {
         <IonLabel>
           <div className="font-bold">Title Data</div>
           <p>
-            Lorem Ipsum is simply dummy text of the printing and typesetting industry...{" "}
+            Lorem Ipsum is simply dummy text of the printing and typesetting industry...
             <IonText color="secondary" className="font-bold">More</IonText>
           </p>
         </IonLabel>

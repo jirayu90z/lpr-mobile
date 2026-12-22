@@ -1,19 +1,21 @@
-import { IonText, useIonLoading, IonRow, IonCol } from "@ionic/react";
+import { IonText, useIonLoading, IonRow, IonCol, IonButton } from "@ionic/react";
 import PropTypes from "prop-types";
 import { useEffect, useState } from "react";
+
 import { getAlertType, getLastAlertDetailById } from "../apis/checkbacklist";
-import { dateFormat } from "../utils/format";
-import { IonButton } from "@ionic/react";
 import { speakThaiSpace, textToSpeech } from "../apis/notification";
+import { dateFormat } from "../utils/format";
+
+
 import PlateResult from "./PlateResult2";
 
-function PopupLastAlert({ id }: any) {
+function PopupLastAlert({ id }: any): any {
   const [data, setData] = useState<any>({});
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
   const [present, dismiss] = useIonLoading();
   useEffect(() => {
     if (id) {
-      setLoading(true);
+      // setLoading(true);
       present({ message: "กำลังโหลด..." });
       getLastAlertDetailById(id)
         .then((res) => {

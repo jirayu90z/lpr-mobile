@@ -4,6 +4,7 @@
   "version": "0.1.2",
   "type": "module",
   "scripts": {
+    "start": "npm run dev",
     "dev": "vite",
     "build": "tsc && vite build",
     "buildandroid": "tsc && ionic cap sync android",
@@ -11,9 +12,13 @@
     "iconandroid": "capacitor-assets generate --android",
     "iconios": "capacitor-assets generate --ios",
     "preview": "vite preview",
+    "eslint": "eslint --max-warnings 0",
     "test.e2e": "cypress run",
     "test.unit": "vitest",
-    "lint": "eslint"
+    "typecheck": "tsc -p tsconfig.json",
+    "prettier": "prettier \"**/*.{ts,tsx}\" \"*.{js,mjs,cjs,mts}\"",
+    "lint": "npm run eslint && npm run typecheck && npm run prettier -- --check",
+    "lint:fix": "npm run eslint -- --fix && npm run prettier -- --write"
   },
   "dependencies": {
     "@capacitor-community/camera-preview": "^8.0.2",
@@ -62,6 +67,8 @@
     "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^8.5.3",
     "@ionic/cli": "^7.2.1",
+    "@ionic/eslint-config": "^0.5.0",
+    "@ionic/prettier-config": "^4.0.0",
     "@testing-library/dom": ">=7.21.4",
     "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^16.0.0",
@@ -75,12 +82,17 @@
     "@vitejs/plugin-legacy": "^8.0.0",
     "@vitejs/plugin-react": "^6.1.2",
     "cypress": "^13.5.0",
-    "eslint-plugin-react": "^7.32.2",
+    "eslint": "^10.13.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "globals": "^17.13.0",
     "serve": "^14.2.3",
     "terser": "^5.4.0",
+    "prettier": "^3.9.10",
     "typescript": "^5.9.3",
     "vite": "^8.0.0",
     "vitest": "^3.2.4"
   },
+  "prettier": "@ionic/prettier-config",
   "description": "An Ionic project"
 }

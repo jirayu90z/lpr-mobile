@@ -1,8 +1,7 @@
-import { IonButton } from "@ionic/react";
-import "../css/ExploreContainer.css";
-
-import { useIonRouter } from "@ionic/react";
 import { menuController } from '@ionic/core/components';
+import { IonButton, useIonRouter } from "@ionic/react";
+
+import "../css/ExploreContainer.css";
 import { removeStorageAll } from "../apis/auth";
 
 interface ContainerProps { }

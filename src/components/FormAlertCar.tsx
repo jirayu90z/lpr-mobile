@@ -1,16 +1,17 @@
-import { InputText } from "primereact/inputtext";
-import { Dropdown } from "primereact/dropdown";
-import { provinceOpts, typePlateOpts, typeBlacklistOpts, typeCarOpts, brandCarOpts, colorCarSearchOpts as colorCarOpts } from "../utils/masterData";
-import { IonButton, IonCard, IonCardContent } from "@ionic/react";
-import { useForm, Controller } from "react-hook-form";
+import { IonButton } from "@ionic/react";
 import { Card } from 'primereact/card';
-import { getAlertConfig } from "../apis/checkbacklist";
+import { Dropdown } from "primereact/dropdown";
+import { InputText } from "primereact/inputtext";
+import { useForm, Controller } from "react-hook-form";
 
-function FormSearchCar({ onSubmitSearch }: any) {
+import { getAlertConfig } from "../apis/checkbacklist";
+import { provinceOpts, typePlateOpts, typeBlacklistOpts, typeCarOpts, brandCarOpts, colorCarSearchOpts as colorCarOpts } from "../utils/masterData";
+
+function FormSearchCar({ onSubmitSearch }: any) :any{
   const provinces = provinceOpts.map((p) => ({ label: p, value: p }));
   const brandCars = brandCarOpts.map((p) => ({ label: p, value: p }));
 
-  const defaultAll = { label: "[ทั้งหมด]", value: "" };
+  // const defaultAll = { label: "[ทั้งหมด]", value: "" };
 
   const newtypeBlacklistOpts = getAlertConfig();
   console.log(newtypeBlacklistOpts);
@@ -30,10 +31,10 @@ function FormSearchCar({ onSubmitSearch }: any) {
 
   const {
     control,
-    formState: { errors },
+    // formState: { errors },
     handleSubmit,
-    reset,
-    watch,
+    //reset,
+    //watch,
   } = useForm({ defaultValues });
 
   const onSubmit = (data: any) => {
@@ -51,7 +52,7 @@ function FormSearchCar({ onSubmitSearch }: any) {
               <Controller
                 name="blacklistType"
                 control={control}
-                render={({ field, fieldState }) => (
+                render={({ field,  }) => (
                   <Dropdown id={field.name} {...field} autoFocus options={typeBlacklistOpts} optionLabel="label" className="w-full p-inputtext-sm" />
                 )}
               />
@@ -63,7 +64,7 @@ function FormSearchCar({ onSubmitSearch }: any) {
               <Controller
                 name="plateNo"
                 control={control}
-                render={({ field, fieldState }) => (
+                render={({ field,  }) => (
                   <InputText id={field.name} {...field} autoFocus className="w-full p-inputtext-sm" style={{ color: "black" }} />
                 )}
               />
@@ -73,7 +74,7 @@ function FormSearchCar({ onSubmitSearch }: any) {
               <Controller
                 name="province"
                 control={control}
-                render={({ field, fieldState }) => (
+                render={({ field,  }) => (
                   <Dropdown id={field.name} {...field} autoFocus options={provinces} optionLabel="label" className="w-full p-inputtext-sm" />
                 )}
               />
@@ -85,7 +86,7 @@ function FormSearchCar({ onSubmitSearch }: any) {
               <Controller
                 name="plateType"
                 control={control}
-                render={({ field, fieldState }) => (
+                render={({ field,  }) => (
                   <Dropdown id={field.name} {...field} autoFocus options={typePlateOpts} optionLabel="label" className="w-full p-inputtext-sm" />
                 )}
               />
@@ -95,7 +96,7 @@ function FormSearchCar({ onSubmitSearch }: any) {
               <Controller
                 name="carType"
                 control={control}
-                render={({ field, fieldState }) => (
+                render={({ field,  }) => (
                   <Dropdown id={field.name} {...field} autoFocus options={typeCarOpts} optionLabel="label" className="w-full p-inputtext-sm" />
                 )}
               />
@@ -108,7 +109,7 @@ function FormSearchCar({ onSubmitSearch }: any) {
               <Controller
                 name="carBrand"
                 control={control}
-                render={({ field, fieldState }) => (
+                render={({ field,  }) => (
                   <Dropdown id={field.name} {...field} autoFocus options={brandCars} optionLabel="label" className="w-full p-inputtext-sm" />
                 )}
               />
@@ -118,7 +119,7 @@ function FormSearchCar({ onSubmitSearch }: any) {
               <Controller
                 name="carColor"
                 control={control}
-                render={({ field, fieldState }) => (
+                render={({ field,  }) => (
                   <Dropdown id={field.name} {...field} autoFocus options={colorCarOpts} optionLabel="label" className="w-full p-inputtext-sm" />
                 )}
               />
@@ -131,7 +132,7 @@ function FormSearchCar({ onSubmitSearch }: any) {
               <Controller
                 name="owner"
                 control={control}
-                render={({ field, fieldState }) => (
+                render={({ field,  }) => (
                   <InputText id={field.name} {...field} autoFocus className="w-full p-inputtext-sm" style={{ color: "black" }} />
                 )}
               />
@@ -143,7 +144,7 @@ function FormSearchCar({ onSubmitSearch }: any) {
               <Controller
                 name="address"
                 control={control}
-                render={({ field, fieldState }) => (
+                render={({ field,  }) => (
                   <InputText id={field.name} {...field} autoFocus className="w-full p-inputtext-sm" style={{ color: "black" }} />
                 )}
               />
@@ -155,7 +156,7 @@ function FormSearchCar({ onSubmitSearch }: any) {
               <Controller
                 name="remark"
                 control={control}
-                render={({ field, fieldState }) => (
+                render={({ field,  }) => (
                   <InputText id={field.name} {...field} autoFocus className="w-full p-inputtext-sm" style={{ color: "black" }} />
                 )}
               />

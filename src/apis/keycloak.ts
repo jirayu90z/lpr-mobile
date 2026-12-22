@@ -8,7 +8,7 @@ const api = axios.create({
   baseURL: keycloakHost,
 });
 
-export function keycloakLogin(username: string, password: string) {
+export function keycloakLogin(username: string, password: string): Promise<any> {
   const formData = new URLSearchParams();
   formData.append("grant_type", "password");
   formData.append("username", username);
@@ -23,7 +23,7 @@ export function keycloakLogin(username: string, password: string) {
 }
 
 
-export function keycloakRefreshToken() {
+export function keycloakRefreshToken(): Promise<any> {
   const formData = new URLSearchParams();
   formData.append("grant_type", "refresh_token");
   formData.append("refresh_token", window.sessionStorage.getItem("kc_refresh_token")||"");
@@ -38,11 +38,11 @@ export function keycloakRefreshToken() {
 }
 
 
-export const saveKeycloakStorage = (auth_token: string, refresh_token: string) => {
+export const saveKeycloakStorage = (auth_token: string, refresh_token: string): void => {
   window.sessionStorage.setItem("kc_auth_token", auth_token);
   window.sessionStorage.setItem("kc_refresh_token", refresh_token);
 };
 
-export const getKeycloakToken = () => {
+export const getKeycloakToken = (): string | null => {
   return window.sessionStorage.getItem("kc_auth_token");
 };

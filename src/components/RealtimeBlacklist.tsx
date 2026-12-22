@@ -1,15 +1,17 @@
-import { useEffect, useState } from "react";
 import { IonCol, IonGrid, IonRow, IonText, useIonRouter } from "@ionic/react";
-import { convertField, dateFormatSpace } from "../utils/format";
+import { useEffect, useState } from "react";
+
 import { getAlert } from "../apis/alldata";
 import { getAlertType, getAlertTypeColor, getLastAlertId } from "../apis/checkbacklist";
+import { convertField, dateFormatSpace } from "../utils/format";
 import { typePlateOpts } from "../utils/masterData";
+
 import PlateResult from "./PlateResult2";
 
 let loopAlert: any = null;
 let lastAlertById: any = 0;
 
-function RealtimeBlacklist() {
+function RealtimeBlacklist(): any {
   const router = useIonRouter();
 
   const [alertData, setAlertData] = useState([]);

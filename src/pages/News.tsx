@@ -1,20 +1,19 @@
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonText, useIonToast, isPlatform, IonBackButton, IonToast, IonFooter, useIonLoading, IonButton } from "@ionic/react";
-
-import { useEffect, useRef, useState } from "react";
 import _ from "lodash";
-
-import { predictPlate, submitPlate } from "../apis/recognize";
-import { getBlacklistBySearch, getBlacklistDetail, saveBlacklist } from "../apis/alldata";
-import "../css/Recognize.css";
-
+import moment from "moment";
 import { Message } from "primereact/message";
-import TabMenu from "../components/TabMenu";
+import { useEffect, useState } from "react";
+
+import { getBlacklistBySearch, getBlacklistDetail, saveBlacklist } from "../apis/alldata";
+import { sendPushNotificationAlert } from "../apis/notification";
 import FormManualFound from "../components/FormManualFound";
 import IconHeader from "../components/IconHeader";
-import { sendPushNotificationAlert } from "../apis/notification";
-import moment from "moment";
+import TabMenu from "../components/TabMenu";
 
-let geoWatch: any = null;
+import "../css/Recognize.css";
+// import { predictPlate, submitPlate } from "../apis/recognize";
+
+const geoWatch: any = null;
 
 const NewsPage: React.FC = () => {
   const [isEdit, setIsEdit] = useState(false);

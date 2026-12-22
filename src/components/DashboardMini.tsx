@@ -1,10 +1,11 @@
-import { IonButton, IonCard, IonCardContent, IonCol, IonGrid, IonRow, IonText, useIonRouter } from "@ionic/react";
+import { IonCard, IonCardContent, IonCol, IonGrid, IonRow, IonText, useIonRouter } from "@ionic/react";
 import "../css/ExploreContainer.css";
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement } from "chart.js";
-import { Bar, Pie } from "react-chartjs-2";
-import { useState, useEffect } from "react";
-import { getDashboard, getDashboardConfig } from "../apis/dashboard";
 import _ from "lodash";
+import { useState, useEffect } from "react";
+import { Bar } from "react-chartjs-2";
+
+import { getDashboard, getDashboardConfig } from "../apis/dashboard";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement);
 
@@ -23,25 +24,25 @@ const DashboardMini: React.FC<ContainerProps> = () => {
   };
 
   const [resultData, setResultData] = useState(rawDashboardData);
-  const [textFromDate, setTextFromDate] = useState("");
-  const [textToDate, setTextToDate] = useState("");
-  const [day, setDay] = useState(1);
+  // const [textFromDate, setTextFromDate] = useState("");
+  // const [textToDate, setTextToDate] = useState("");
+  // const [day, setDay] = useState(1);
 
   function changeDashboardDay(day: number) {
-    setDay(day);
+    //setDay(day);
     // $("#dashboardDay").html(dashboardCurrentDay);
 
     const toDate = new Date();
     const fromDate = new Date();
 
-    const optFormatDate: any = {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      timeZone: 'Asia/Bangkok',
-    };
-    setTextToDate(toDate.toLocaleDateString("th-TH", optFormatDate));
-    setTextFromDate(fromDate.toLocaleDateString("th-TH", optFormatDate));
+    // const optFormatDate: any = {
+    //   year: "numeric",
+    //   month: "long",
+    //   day: "numeric",
+    //   timeZone: 'Asia/Bangkok',
+    // };
+    //setTextToDate(toDate.toLocaleDateString("th-TH", optFormatDate));
+    //setTextFromDate(fromDate.toLocaleDateString("th-TH", optFormatDate));
 
     const from = fromDate.toISOString().substring(0, 10);
     const to = toDate.toISOString().substring(0, 10);
@@ -65,8 +66,8 @@ const DashboardMini: React.FC<ContainerProps> = () => {
     const rangeTime = parseInt(globalDashboardConfig.hourtime);
 
     // HOUR
-    var amountbyhour: any[] = [];
-    var indexHour = 0;
+    const amountbyhour: any[] = [];
+    let indexHour = 0;
     do {
       amountbyhour.push({ hour: `${indexHour}:00-${indexHour + rangeTime}:00`, amount: 0 });
       indexHour += rangeTime;
@@ -81,7 +82,7 @@ const DashboardMini: React.FC<ContainerProps> = () => {
 
     // PRROVINCE
     let allProvince = data.amountallprovince;
-    var amountbyprovince = showProvince.map(function (p: any) {
+    const amountbyprovince = showProvince.map(function (p: any) {
       const prov = p.name.replaceAll(/\s+/g, "");
       const f = data.amountbyprovince.filter((d: any) => d.province === prov);
       allProvince = allProvince - (f.length > 0 ? f[0].amount : 0);
